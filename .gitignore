@@ -57,3 +57,5 @@ server.log
 /db/*.db
 /extracted/tar/
 /.zscripts/dev.pid
+.vercel
+.env*
