@@ -1,0 +1,753 @@
+/* ===========================================================================
+   ISDS — مرکز سیستم‌های اطلاعات و علوم داده شریف
+   سیستم طراحی برند نسخه ۲ — زبان طراحی مدرن سکو (Design System v2)
+   منبع طراحی: ماکیت‌های رسمی «طراحی جدید سکو» + پالت‌های مدرن
+   - رنگ: پالت ISDS (Sharif Navy / Midnight / Royal / ISDS Blue) + لهجه‌های
+     تایل‌های رنگی سکو (بنفش، سبز، نارنجی، فیروزه‌ای)
+   - تایپوگرافی: Vazirmatn (فارسی، فایل محلی) + استک لاتین سیستم
+   - زبان طراحی: زمینه روشن با عمق نرم، کارت‌های سفید با سایه لطیف،
+     تایل‌های آیکون گرادیانی، نشان‌های وضعیت، چیپ‌ها و المان‌های مدرن
+   =========================================================================== */
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-vazir);
+  --font-latin: var(--font-latin-stack);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+
+  /* پالت اصلی برند — Brand Color System */
+  --color-navy: #102d6d;            /* Sharif Navy — رنگ اصلی */
+  --color-navy-dark: #081f4e;       /* Sharif Midnight */
+  --color-royal: #19419c;           /* Sharif Royal */
+  --color-isds: #4263fc;            /* ISDS Blue — رنگ تأکیدی دیجیتال */
+  --color-signal-green: #18c38a;    /* Signal Green — تأکید مثبت */
+  --color-signal-orange: #ff6b2c;   /* Signal Orange — برجسته‌سازی */
+
+  /* لهجه‌های تایل سکو — Platform Tile Accents (از ماکیت‌های سکو) */
+  --color-violet: #7c5cfc;          /* بنفش — تشخیص چهره و المان‌های ویژه */
+  --color-teal: #10b8a6;            /* فیروزه‌ای — تحلیل شبکه و دانش */
+  --color-amber: #f5a623;           /* کهربایی — تحلیل احساسات */
+
+  /* رنگ‌های خنثی روشن — Light Neutrals */
+  --color-navy-50: #f1f3f8;
+  --color-paper: #f6f7fa;
+  --color-navy-100: #dce2ee;
+  --color-mist: #e9ecf2;
+
+  /* رنگ‌های خنثی میانی — Mid Neutrals */
+  --color-navy-300: #8796b6;
+  --color-steel: #a3aaba;
+  --color-slate: #5b6478;
+
+  /* رنگ‌های تیره و فنی — Dark & Technical */
+  --color-graphite: #1e2330;
+}
+
+/* ---------------------------------------------------------------------------
+   انیمیشن‌های سبک — Motion System (فقط transform/opacity، سبک روی GPU)
+--------------------------------------------------------------------------- */
+@theme {
+  --animate-marquee: marquee-rtl 38s linear infinite;
+  --animate-marquee-reverse: marquee-rtl-reverse 38s linear infinite;
+  --animate-float-soft: float-soft 7s ease-in-out infinite;
+  --animate-dash-flow: dash-flow 1.4s linear infinite;
+  --animate-pulse-dot: pulse-dot 2.2s ease-in-out infinite;
+  --animate-shimmer: shimmer 2.6s linear infinite;
+
+  /* جهت RTL — محتوای تکراری سمت چپ است؛ حرکت به راست حلقه بی‌درز می‌سازد */
+  @keyframes marquee-rtl {
+    to { transform: translateX(50%); }
+  }
+  @keyframes marquee-rtl-reverse {
+    from { transform: translateX(50%); }
+    to { transform: translateX(0); }
+  }
+  @keyframes float-soft {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-12px); }
+  }
+  @keyframes dash-flow {
+    to { stroke-dashoffset: -26; }
+  }
+  @keyframes pulse-dot {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.55; transform: scale(0.82); }
+  }
+  @keyframes shimmer {
+    from { transform: translateX(120%); }
+    to { transform: translateX(-120%); }
+  }
+}
+
+:root {
+  --radius: 1rem;
+  --font-latin-stack: "Myriad Pro", "Segoe UI", "Helvetica Neue", Arial,
+    sans-serif;
+  --background: #ffffff;
+  --foreground: #1e2330;
+  --card: #ffffff;
+  --card-foreground: #1e2330;
+  --popover: #ffffff;
+  --popover-foreground: #1e2330;
+  --primary: #102d6d;
+  --primary-foreground: #ffffff;
+  --secondary: #e9ecf2;
+  --secondary-foreground: #102d6d;
+  --muted: #f1f3f8;
+  --muted-foreground: #5b6478;
+  --accent: #dce2ee;
+  --accent-foreground: #102d6d;
+  --destructive: #d64545;
+  --border: #e3e8f2;
+  --input: #d5dcea;
+  --ring: #4263fc;
+  /* ترتیب رنگی نمودارها طبق راهنمای زبان بصری */
+  --chart-1: #4263fc;
+  --chart-2: #102d6d;
+  --chart-3: #19419c;
+  --chart-4: #8796b6;
+  --chart-5: #ff6b2c;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-background text-foreground font-sans;
+    font-feature-settings: "ss01";
+    text-rendering: optimizeLegibility;
+  }
+  /* متن‌های انگلیسی/لاتین با استک فونت لاتین برند */
+  .font-latin {
+    font-family: var(--font-latin-stack);
+    direction: ltr;
+    unicode-bidi: isolate;
+  }
+  ::selection {
+    background: #4263fc;
+    color: #ffffff;
+  }
+  /* اسکرول‌بار سفارشی — ظاهر یکپارچه در همه صفحات */
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: #a3aaba transparent;
+  }
+  *::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  *::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  *::-webkit-scrollbar-thumb {
+    background: #c3cbd9;
+    border-radius: 999px;
+  }
+  *::-webkit-scrollbar-thumb:hover {
+    background: #19419c;
+  }
+  /* کاهش حرکت برای کاربران حساس به انیمیشن */
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+/* ===========================================================================
+   سلسله‌مراتب تایپوگرافی برند — Typography Hierarchy
+   مقیاس حرفه‌ای و متعادل (واکنش‌گرا با clamp)
+   =========================================================================== */
+@layer utilities {
+  /* عنوان نمایشی هیرو — ExtraBold · ۳۴ تا ۵۶px · LH 125% */
+  .type-display {
+    font-weight: 800;
+    font-size: clamp(2.125rem, 4.6vw, 3.5rem);
+    line-height: 1.25;
+    letter-spacing: -0.02em;
+  }
+  /* عنوان ۱ صفحه — ExtraBold · ۲۸ تا ۴۴px · LH 130% */
+  .type-h1 {
+    font-weight: 800;
+    font-size: clamp(1.75rem, 3.4vw, 2.75rem);
+    line-height: 1.3;
+    letter-spacing: -0.01em;
+  }
+  /* عنوان ۲ بخش — Bold · ۲۲ تا ۳۰px · LH 135% */
+  .type-h2 {
+    font-weight: 700;
+    font-size: clamp(1.375rem, 2.4vw, 1.875rem);
+    line-height: 1.35;
+  }
+  /* عنوان ۳ کارت — Bold · ۱۸ تا ۲۲px · LH 150% */
+  .type-h3 {
+    font-weight: 700;
+    font-size: clamp(1.125rem, 1.6vw, 1.375rem);
+    line-height: 1.5;
+  }
+  /* لید — Regular · ۱۶ تا ۱۹px · LH 180% */
+  .type-lead {
+    font-weight: 400;
+    font-size: clamp(1rem, 1.2vw, 1.1875rem);
+    line-height: 1.8;
+  }
+  /* متن بدنه — Regular · ۱۵ تا ۱۷px · LH 185% */
+  .type-body {
+    font-weight: 400;
+    font-size: clamp(0.9375rem, 1.05vw, 1.0625rem);
+    line-height: 1.85;
+  }
+  /* زیرنویس — Medium · 13px · LH 160% */
+  .type-caption {
+    font-weight: 500;
+    font-size: 0.8125rem;
+    line-height: 1.6;
+    letter-spacing: 0.01em;
+  }
+}
+
+/* ===========================================================================
+   جلوه‌های بصری حرفه‌ای — Professional Visual Language v2
+   =========================================================================== */
+@layer utilities {
+  /* شبکه خطوط راهنما — زمینه روشن (نشانه فنی و ظریف) */
+  .bg-grid-lines-navy {
+    background-image:
+      linear-gradient(to left, rgba(16, 45, 109, 0.045) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(16, 45, 109, 0.045) 1px, transparent 1px);
+    background-size: 54px 54px;
+    mask-image: radial-gradient(ellipse 80% 70% at 50% 40%, black 20%, transparent 75%);
+  }
+  /* شبکه خطوط راهنما — زمینه تیره (فوتر و هیرو تیره) */
+  .bg-grid-lines {
+    background-image:
+      linear-gradient(to left, rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+    background-size: 54px 54px;
+    mask-image: radial-gradient(ellipse 85% 70% at 50% 38%, black 25%, transparent 78%);
+  }
+  /* نقاط شبکه — بافت نقطه‌ای ظریف زمینه روشن */
+  .bg-dots-navy {
+    background-image: radial-gradient(rgba(16, 45, 109, 0.10) 1.2px, transparent 1.2px);
+    background-size: 22px 22px;
+    mask-image: radial-gradient(ellipse 70% 65% at 50% 40%, black 15%, transparent 72%);
+  }
+
+  /* سایه نرم سازمانی — به‌جای درخشش نئونی */
+  .shadow-enterprise {
+    box-shadow: 0 1px 2px rgba(16, 45, 109, 0.06), 0 12px 32px -16px rgba(16, 45, 109, 0.18);
+  }
+  .shadow-enterprise-lg {
+    box-shadow: 0 2px 4px rgba(16, 45, 109, 0.07), 0 24px 48px -20px rgba(16, 45, 109, 0.28);
+  }
+  /* سایه لطیف سکو — سایه خیلی نرم کارت‌های ماکیت */
+  .shadow-soft {
+    box-shadow: 0 1px 2px rgba(16, 45, 109, 0.04), 0 8px 24px -14px rgba(16, 45, 109, 0.14);
+  }
+  .shadow-soft-lg {
+    box-shadow: 0 2px 6px rgba(16, 45, 109, 0.05), 0 20px 44px -18px rgba(16, 45, 109, 0.22);
+  }
+
+  /* شیشه مات هدر — Glass Header */
+  .glass-header {
+    background: rgba(255, 255, 255, 0.82);
+    backdrop-filter: blur(14px) saturate(1.4);
+    -webkit-backdrop-filter: blur(14px) saturate(1.4);
+  }
+  .glass-panel {
+    background: rgba(255, 255, 255, 0.72);
+    backdrop-filter: blur(10px) saturate(1.2);
+    -webkit-backdrop-filter: blur(10px) saturate(1.2);
+  }
+
+  /* متن گرادیانی برند — برای کلمات تأکیدی */
+  .text-gradient-brand {
+    background: linear-gradient(105deg, #4263fc 10%, #7c5cfc 55%, #19419c 95%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  /* خط گرادیانی زیر عنوان‌ها */
+  .rule-gradient {
+    background: linear-gradient(to left, rgba(66, 99, 252, 0.55), rgba(124, 92, 252, 0.35), transparent);
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   کارت استاندارد — سطح سفید با حاشیه ظریف و واکنش تمیز
+--------------------------------------------------------------------------- */
+.surface-card {
+  position: relative;
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: 1rem;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
+}
+.surface-card:hover {
+  border-color: rgba(66, 99, 252, 0.35);
+  box-shadow: 0 12px 32px -18px rgba(16, 45, 109, 0.28);
+}
+/* حالت فعال — برای تب‌ها و انتخاب‌ها */
+.surface-card.is-active {
+  border-color: rgba(66, 99, 252, 0.55);
+  box-shadow: 0 10px 28px -14px rgba(66, 99, 252, 0.35);
+}
+/* کارت روی زمینه تیره */
+.surface-card-dark {
+  position: relative;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 1rem;
+  transition: border-color 0.25s ease, background 0.25s ease;
+}
+.surface-card-dark:hover {
+  border-color: rgba(255, 255, 255, 0.28);
+  background: rgba(255, 255, 255, 0.08);
+}
+
+/* ---------------------------------------------------------------------------
+   المان‌های مدرن سکو — Platform UI Elements (از ماکیت‌های رسمی)
+--------------------------------------------------------------------------- */
+@layer utilities {
+  /* تایل آیکون گرادیانی — مثل تایل‌های رنگی کارت‌های سکو */
+  .tile-gradient {
+    position: relative;
+    overflow: hidden;
+    color: #fff;
+    box-shadow: 0 6px 16px -6px rgba(16, 45, 109, 0.35);
+  }
+  .tile-gradient::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(160deg, rgba(255, 255, 255, 0.28), transparent 42%);
+    pointer-events: none;
+  }
+  .tile-navy   { background: linear-gradient(135deg, #19419c, #102d6d); }
+  .tile-isds   { background: linear-gradient(135deg, #5b7bff, #4263fc); }
+  .tile-violet { background: linear-gradient(135deg, #9b7bff, #7c5cfc); }
+  .tile-green  { background: linear-gradient(135deg, #21d59b, #10b8a6); }
+  .tile-orange { background: linear-gradient(135deg, #ff8a4c, #ff6b2c); }
+  .tile-amber  { background: linear-gradient(135deg, #ffc257, #f5a623); }
+  .tile-teal   { background: linear-gradient(135deg, #2ed0be, #10b8a6); }
+
+  /* نشان وضعیت — Status Badge (آماده / نیمه‌ساز / در حال اجرا) */
+  .badge-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    border-radius: 999px;
+    padding: 0.2rem 0.6rem;
+    font-size: 0.75rem;
+    font-weight: 700;
+    line-height: 1.4;
+  }
+  .badge-status::before {
+    content: "";
+    width: 0.4rem;
+    height: 0.4rem;
+    border-radius: 999px;
+    background: currentColor;
+  }
+  .badge-green  { background: rgba(24, 195, 138, 0.12); color: #0d9d6d; }
+  .badge-orange { background: rgba(255, 107, 44, 0.12); color: #e2551d; }
+  .badge-blue   { background: rgba(66, 99, 252, 0.12); color: #3552d8; }
+  .badge-amber  { background: rgba(245, 166, 35, 0.14); color: #b97808; }
+
+  /* چیپ برچسب — Tag Chip (#داخلی، #مالی، PDF، DOCX ...) */
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    border-radius: 0.625rem;
+    border: 1px solid var(--border);
+    background: #f8f9fc;
+    padding: 0.25rem 0.6rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--color-slate);
+    transition: border-color 0.2s ease, color 0.2s ease, background 0.2s ease;
+  }
+  .chip:hover {
+    border-color: rgba(66, 99, 252, 0.4);
+    color: var(--color-navy);
+    background: #fff;
+  }
+  /* چیپ روی تم تیره سکو */
+  html.dark .chip {
+    background: var(--sc-surface-2);
+    border-color: var(--sc-border);
+    color: var(--sc-text-2);
+  }
+  html.dark .chip:hover {
+    background: var(--sc-surface);
+    border-color: rgba(109, 134, 255, 0.45);
+    color: var(--sc-text);
+  }
+  html.dark .chip-solid {
+    background: rgba(109, 134, 255, 0.14);
+    border-color: rgba(109, 134, 255, 0.3);
+    color: #8fa3ff;
+  }
+  .chip-solid {
+    background: rgba(66, 99, 252, 0.1);
+    border-color: rgba(66, 99, 252, 0.22);
+    color: #3552d8;
+  }
+
+  /* کارت CTA خط‌چین — Dashed Create Card (سبک «ایجاد برنامه» سکو) */
+  .dashed-cta {
+    border: 1.5px dashed rgba(66, 99, 252, 0.45);
+    border-radius: 1rem;
+    background: rgba(66, 99, 252, 0.05);
+    transition: border-color 0.25s ease, background 0.25s ease, transform 0.25s ease;
+  }
+  .dashed-cta:hover {
+    border-color: rgba(66, 99, 252, 0.75);
+    background: rgba(66, 99, 252, 0.09);
+    transform: translateY(-2px);
+  }
+
+  /* نوار پیشرفت — Progress (سبک فضای ذخیره‌سازی و منابع سکو) */
+  .progress-track {
+    height: 0.5rem;
+    border-radius: 999px;
+    background: #eef1f7;
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    border-radius: 999px;
+    transition: width 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  /* کارت جلوه شیشه‌ای روی گرادیان تیره */
+  .glass-dark {
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+  }
+
+  /* هایلایت دستخط‌مانند زیر کلمات کلیدی هیرو */
+  .highlight-marker {
+    position: relative;
+    z-index: 0;
+  }
+  .highlight-marker::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset-inline: -0.2em;
+    bottom: 0.08em;
+    height: 0.42em;
+    border-radius: 999px;
+    background: linear-gradient(90deg, rgba(66, 99, 252, 0.22), rgba(124, 92, 252, 0.22));
+  }
+}
+
+/* ===========================================================================
+   سکو — Aurora Workspace Design Language (دیزاین جدید سکو نسخه ۳)
+   الهام از پالت‌های مدرن: sotoon (مرکب #0D0C22 + بنفش #9364CF + آبی آسمانی
+   #5BC2E7) × coder (مرکب #18171A + لهجه‌های پاستلی) × dbt (سطح سفید تمیز)
+   ساختار: ریل تیره مرکب‌رنگ + زمینه روشن شفق قطبی (Aurora Mesh) +
+   سطوح لایه‌لایه با سایه نرم + رنگ برند ISDS برای کنش اصلی
+   =========================================================================== */
+@theme inline {
+  /* توکن‌های معنایی سکو — به متغیرهای scoped اشاره می‌کنند */
+  --color-sc-bg: var(--sc-bg);
+  --color-sc-surface: var(--sc-surface);
+  --color-sc-surface-2: var(--sc-surface-2);
+  --color-sc-border: var(--sc-border);
+  --color-sc-border-strong: var(--sc-border-strong);
+  --color-sc-text: var(--sc-text);
+  --color-sc-text-2: var(--sc-text-2);
+  --color-sc-text-3: var(--sc-text-3);
+  --color-sc-primary: var(--sc-primary);
+  --color-sc-primary-soft: var(--sc-primary-soft);
+  --color-sc-on-ink: var(--sc-on-ink);
+  --color-sc-on-ink-2: var(--sc-on-ink-2);
+  --color-sc-on-ink-3: var(--sc-on-ink-3);
+  --color-sc-ink: var(--sc-ink);
+  --color-sc-ink-2: var(--sc-ink-2);
+  --color-sc-ink-border: var(--sc-ink-border);
+  --color-sc-violet: var(--sc-violet);
+  --color-sc-sky: var(--sc-sky);
+  --color-sc-rose: var(--sc-rose);
+  --color-sc-green: var(--sc-green);
+  --color-sc-amber: var(--sc-amber);
+}
+
+/* ---------------------------------------------------------------------------
+   توکن‌های حوزه سکو — حالت روشن (ریشه سند تا پورتال‌های Radix هم ارث ببرند)
+--------------------------------------------------------------------------- */
+:root {
+  --sc-bg: #f5f5fa;
+  --sc-surface: #ffffff;
+  --sc-surface-2: #f8f8fc;
+  --sc-border: #e9e9f1;
+  --sc-border-strong: #d9d9e6;
+  --sc-text: #17162e;
+  --sc-text-2: #565571;
+  --sc-text-3: #8e8da5;
+  --sc-primary: #4263fc;
+  --sc-primary-soft: rgba(66, 99, 252, 0.09);
+  --sc-on-ink: #ffffff;
+  --sc-on-ink-2: #9e9eb5;
+  --sc-on-ink-3: #6f6e88;
+  --sc-ink: #0d0c22;
+  --sc-ink-2: #1b1a38;
+  --sc-ink-border: rgba(255, 255, 255, 0.08);
+  --sc-violet: #9364cf;
+  --sc-sky: #56b8dc;
+  --sc-rose: #da3360;
+  --sc-green: #14b887;
+  --sc-amber: #f0a01f;
+  --sc-shadow-card: 0 1px 2px rgba(13, 12, 34, 0.05),
+    0 14px 34px -18px rgba(13, 12, 34, 0.14);
+  --sc-shadow-card-hover: 0 2px 4px rgba(13, 12, 34, 0.06),
+    0 22px 48px -20px rgba(64, 60, 140, 0.28);
+  --sc-shadow-pop: 0 4px 12px rgba(13, 12, 34, 0.1),
+    0 32px 72px -24px rgba(13, 12, 34, 0.32);
+}
+
+/* ---------------------------------------------------------------------------
+   توکن‌های حوزه سکو — حالت تیره (کلاس dark روی html)
+--------------------------------------------------------------------------- */
+html.dark {
+  --sc-bg: #0b0a1a;
+  --sc-surface: #15142e;
+  --sc-surface-2: #1a1938;
+  --sc-border: rgba(255, 255, 255, 0.07);
+  --sc-border-strong: rgba(255, 255, 255, 0.14);
+  --sc-text: #ececf6;
+  --sc-text-2: #a6a5c2;
+  --sc-text-3: #747392;
+  --sc-primary: #6d86ff;
+  --sc-primary-soft: rgba(109, 134, 255, 0.14);
+  --sc-on-ink: #ffffff;
+  --sc-on-ink-2: #9e9eb5;
+  --sc-on-ink-3: #6f6e88;
+  --sc-ink: #0d0c22;
+  --sc-ink-2: #1b1a38;
+  --sc-ink-border: rgba(255, 255, 255, 0.08);
+  --sc-violet: #b18ae6;
+  --sc-sky: #6fc6e8;
+  --sc-rose: #e86086;
+  --sc-green: #2ed3a0;
+  --sc-amber: #f5b042;
+  --sc-shadow-card: 0 1px 2px rgba(0, 0, 0, 0.3),
+    0 14px 34px -18px rgba(0, 0, 0, 0.5);
+  --sc-shadow-card-hover: 0 2px 4px rgba(0, 0, 0, 0.35),
+    0 22px 48px -20px rgba(90, 80, 200, 0.4);
+  --sc-shadow-pop: 0 4px 12px rgba(0, 0, 0, 0.4),
+    0 32px 72px -24px rgba(0, 0, 0, 0.6);
+}
+
+/* ---------------------------------------------------------------------------
+   زبان بصری سکو — کلاس‌های ترکیبی
+--------------------------------------------------------------------------- */
+@layer utilities {
+  /* سطح کارت سکو — سفید/تیره با حاشیه و سایه لایه‌ای */
+  .sc-card {
+    background: var(--sc-surface);
+    border: 1px solid var(--sc-border);
+    border-radius: 1.25rem;
+    box-shadow: var(--sc-shadow-card);
+    transition: border-color 0.25s ease, box-shadow 0.25s ease,
+      transform 0.25s ease, background 0.25s ease;
+  }
+  .sc-card-hover:hover {
+    border-color: var(--sc-border-strong);
+    box-shadow: var(--sc-shadow-card-hover);
+    transform: translateY(-3px);
+  }
+
+  /* پس‌زمینه شفق قطبی — Aurora Mesh (glow های بنفش/آسمانی/سبز آرام) */
+  .sc-aurora {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+  }
+  .sc-aurora::before,
+  .sc-aurora::after {
+    content: "";
+    position: absolute;
+    border-radius: 9999px;
+    filter: blur(90px);
+    opacity: 0.5;
+  }
+  /* شفق روشن — وقتی تم تیره نیست */
+  html:not(.dark) .sc-aurora::before {
+    width: 46rem;
+    height: 46rem;
+    top: -18rem;
+    inset-inline-start: 18%;
+    background: radial-gradient(
+      circle,
+      rgba(147, 100, 207, 0.22),
+      rgba(86, 184, 220, 0.14) 55%,
+      transparent 75%
+    );
+    animation: aurora-drift 26s ease-in-out infinite alternate;
+  }
+  html:not(.dark) .sc-aurora::after {
+    width: 38rem;
+    height: 38rem;
+    top: -12rem;
+    inset-inline-end: -8rem;
+    background: radial-gradient(
+      circle,
+      rgba(66, 99, 252, 0.16),
+      rgba(20, 184, 135, 0.1) 55%,
+      transparent 75%
+    );
+    animation: aurora-drift 32s ease-in-out infinite alternate-reverse;
+  }
+  /* شفق تیره — پررنگ‌تر روی زمینه مرکب */
+  html.dark .sc-aurora::before {
+    width: 46rem;
+    height: 46rem;
+    top: -18rem;
+    inset-inline-start: 18%;
+    background: radial-gradient(
+      circle,
+      rgba(147, 100, 207, 0.3),
+      rgba(86, 184, 220, 0.18) 55%,
+      transparent 75%
+    );
+    animation: aurora-drift 26s ease-in-out infinite alternate;
+  }
+  html.dark .sc-aurora::after {
+    width: 38rem;
+    height: 38rem;
+    top: -12rem;
+    inset-inline-end: -8rem;
+    background: radial-gradient(
+      circle,
+      rgba(109, 134, 255, 0.26),
+      rgba(46, 211, 160, 0.12) 55%,
+      transparent 75%
+    );
+    animation: aurora-drift 32s ease-in-out infinite alternate-reverse;
+  }
+
+  /* شبکه نقطه‌ای ظریف روی زمینه سکو */
+  .sc-dots {
+    background-image: radial-gradient(
+      var(--sc-border-strong) 1px,
+      transparent 1px
+    );
+    background-size: 24px 24px;
+    mask-image: radial-gradient(
+      ellipse 60% 55% at 50% 0%,
+      black 10%,
+      transparent 70%
+    );
+  }
+
+  /* پیل فعال ریل تیره — با درخشش بنفش */
+  .sc-rail-active {
+    background: linear-gradient(
+      135deg,
+      rgba(147, 100, 207, 0.28),
+      rgba(109, 134, 255, 0.18)
+    );
+    box-shadow: inset 0 0 0 1px rgba(177, 138, 230, 0.35),
+      0 8px 24px -10px rgba(147, 100, 207, 0.55);
+  }
+
+  /* کامپوزر پرامپت — قاب گرادیانی متحرک */
+  .sc-composer-ring {
+    position: relative;
+    border-radius: 1.5rem;
+    background: linear-gradient(
+      120deg,
+      rgba(147, 100, 207, 0.55),
+      rgba(86, 184, 220, 0.45),
+      rgba(66, 99, 252, 0.55)
+    );
+    padding: 1.5px;
+    transition: box-shadow 0.3s ease;
+  }
+  .sc-composer-ring:focus-within {
+    box-shadow: 0 18px 48px -18px rgba(147, 100, 207, 0.45);
+  }
+  .sc-composer-ring > .sc-composer-inner {
+    border-radius: calc(1.5rem - 1.5px);
+    background: var(--sc-surface);
+  }
+
+  /* درخشش تغییرناپذیر زیر عناصر کلیدی هیرو */
+  .sc-glow-text {
+    background: linear-gradient(105deg, #4263fc 5%, #9364cf 50%, #56b8dc 95%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  /* نوار پیشرفت سکو */
+  .sc-progress {
+    height: 0.5rem;
+    border-radius: 999px;
+    background: var(--sc-surface-2);
+    box-shadow: inset 0 0 0 1px var(--sc-border);
+    overflow: hidden;
+  }
+
+  /* جدول سکو — سطرها با جداکننده ظریف */
+  .sc-table-row {
+    transition: background 0.2s ease;
+  }
+  .sc-table-row:hover {
+    background: var(--sc-primary-soft);
+  }
+}
+
+@keyframes aurora-drift {
+  0% {
+    transform: translate(0, 0) scale(1);
+  }
+  50% {
+    transform: translate(-4rem, 2.5rem) scale(1.12);
+  }
+  100% {
+    transform: translate(3rem, 1rem) scale(0.95);
+  }
+}
