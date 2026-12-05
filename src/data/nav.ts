@@ -58,17 +58,17 @@ export const MAIN_NAV: NavItem[] = [
       {
         label: "اتوماسیون هوشمند کسب‌وکار",
         description: "طراحی جریان‌های کاری خودکار با ایجنت‌های هوش مصنوعی — ۲۵ ساعت",
-        href: "/training?course=automation",
+        href: "/training/automation",
       },
       {
-        label: "ریسرچ‌لب: پژوهش هوشمند",
-        description: "از ایده تا مقاله سطح Q1 با جعبه‌ابزار هوش مصنوعی — ۲۰ ساعت",
-        href: "/training?course=researchlab",
+        label: "ریسرچ‌لب: پژوهش در عصر هوش مصنوعی",
+        description: "از کشف ایده تا نگارش مقاله بین‌المللی — ۲۰ ساعت",
+        href: "/training/researchlab",
       },
       {
         label: "هوش مصنوعی برای همه",
         description: "از اولین گفت‌وگو تا جعبه‌ابزار هوشمند شخصی — ۱۶ ساعت",
-        href: "/training?course=ai4all",
+        href: "/training/ai4all",
       },
     ],
   },

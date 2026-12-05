@@ -8,10 +8,10 @@
    برنامه اجرایی جلسات و برون‌داد دوره
    =========================================================================== */
 
-import { useEffect } from "react";
-import { useLocation } from "react-router-dom";
+import { Link, Navigate, useParams } from "react-router-dom";
 import type { LucideIcon } from "lucide-react";
 import {
+  ArrowLeft,
   Award,
   BadgeCheck,
   BookOpen,
@@ -20,6 +20,7 @@ import {
   CheckCircle2,
   ClipboardList,
   Clock,
+  Download,
   FlaskConical,
   GraduationCap,
   Info,
@@ -29,6 +30,7 @@ import {
   Target,
   UserRound,
   Users,
+  Wallet,
   Workflow,
   Wrench,
 } from "lucide-react";
@@ -77,12 +79,18 @@ const COURSE_LABEL: Record<Course["id"], string> = {
 /** پنل مشخصات دوره — گرادیان برند با متادیتا */
 function CourseHeaderPanel({ course }: { course: Course }) {
   const Icon = COURSE_ICONS[course.id];
-  const metas = [
+  const metas: { icon: LucideIcon; label: string; value: string }[] = [
     { icon: Clock, label: "مدت دوره", value: course.duration },
     { icon: Building2, label: "مخاطبان", value: course.audience },
     { icon: Award, label: "گواهینامه", value: course.certificate },
     { icon: BookOpen, label: "پیش‌نیاز", value: course.prerequisite },
     { icon: CalendarDays, label: "شیوه برگزاری", value: course.format },
+    ...(course.startDate
+      ? [{ icon: CalendarDays, label: "زمان برگزاری", value: course.startDate }]
+      : []),
+    ...(course.tuition
+      ? [{ icon: Wallet, label: "شهریه", value: course.tuition }]
+      : []),
   ];
 
   return (
@@ -105,6 +113,16 @@ function CourseHeaderPanel({ course }: { course: Course }) {
               <p className="type-caption font-latin mt-1.5 text-white/60" dir="ltr">{course.latin}</p>
             ) : null}
             <p className="type-body mt-3 max-w-2xl text-white/80">{course.lead}</p>
+            {course.download ? (
+              <a
+                href={course.download}
+                download
+                className="mt-4 inline-flex min-h-11 items-center gap-2 rounded-xl border border-white/20 bg-white/10 px-4 text-sm font-bold text-white transition-colors hover:bg-white/20"
+              >
+                <Download className="h-4 w-4" aria-hidden="true" />
+                دریافت سرفصل کامل (PDF)
+              </a>
+            ) : null}
           </div>
         </div>
         {/* متادیتا */}
@@ -498,10 +516,71 @@ function SessionsBlock({ course }: { course: Course }) {
 }
 
 /* ===========================================================================
+   پوستر و اطلاعات ثبت‌نام — تنها برای دوره‌هایی که پوستر دارند
+   =========================================================================== */
+
+function PosterBlock({ course }: { course: Course }) {
+  if (!course.poster) return null;
+  return (
+    <Reveal>
+      <div className="grid gap-5 lg:grid-cols-5">
+        <div className="overflow-hidden rounded-2xl border border-border bg-white shadow-soft lg:col-span-2">
+          <img
+            src={course.poster}
+            alt={`پوستر دوره ${course.name}`}
+            className="h-full w-full object-cover"
+            loading="lazy"
+          />
+        </div>
+        <div className="flex flex-col lg:col-span-3">
+          <div className="surface-card flex-1 p-6 sm:p-7">
+            <div className="flex items-center gap-3">
+              <IconTile icon={CalendarDays} accent="violet" size="sm" />
+              <h4 className="text-lg font-bold text-navy">اطلاعات برگزاری و ثبت‌نام</h4>
+            </div>
+            <dl className="mt-4 grid gap-3 sm:grid-cols-2">
+              {course.startDate ? (
+                <div className="rounded-xl bg-violet/[0.06] p-3.5">
+                  <dt className="flex items-center gap-1.5 text-xs font-bold text-violet">
+                    <CalendarDays className="h-3.5 w-3.5" aria-hidden="true" />
+                    زمان برگزاری
+                  </dt>
+                  <dd className="mt-1 text-sm font-bold text-navy">{course.startDate}</dd>
+                </div>
+              ) : null}
+              {course.tuition ? (
+                <div className="rounded-xl bg-isds/[0.06] p-3.5">
+                  <dt className="flex items-center gap-1.5 text-xs font-bold text-isds">
+                    <Wallet className="h-3.5 w-3.5" aria-hidden="true" />
+                    شهریه
+                  </dt>
+                  <dd className="mt-1 text-sm font-bold leading-relaxed text-navy">{course.tuition}</dd>
+                </div>
+              ) : null}
+            </dl>
+            <p className="type-body mt-4 text-slate">
+              ظرفیت هر دوره محدود است و ثبت‌نام پس از تأیید تیم آموزش ISDS نهایی می‌شود. برای مشاوره و
+              بررسی تخفیف‌های دانشجویی با ما در تماس باشید.
+            </p>
+            <Link
+              to="/contact"
+              className="btn-primary mt-5 inline-flex min-h-11 items-center gap-2 px-5"
+            >
+              درخواست ثبت‌نام
+              <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+            </Link>
+          </div>
+        </div>
+      </div>
+    </Reveal>
+  );
+}
+
+/* ===========================================================================
    بخش کامل یک دوره — با لنگر (anchor)
    =========================================================================== */
 
-function CourseSection({ course, number }: { course: Course; number: number }) {
+function CourseSection({ course }: { course: Course }) {
   return (
     <Section
       id={`course-${course.id}`}
@@ -510,31 +589,9 @@ function CourseSection({ course, number }: { course: Course; number: number }) {
       className="scroll-mt-28"
     >
       <Container>
-        {/* سربرگ بخش */}
-        <Reveal className="mb-8 flex items-center gap-4">
-          <span
-            aria-hidden="true"
-            className={cx(
-              "inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl text-lg font-extrabold text-white shadow-soft",
-              COURSE_TILES[course.id] === "violet"
-                ? "bg-gradient-to-br from-[#9b7bff] to-[#7c5cfc]"
-                : COURSE_TILES[course.id] === "green"
-                  ? "bg-gradient-to-br from-[#21d59b] to-[#10b8a6]"
-                  : "bg-gradient-to-br from-[#5b7bff] to-[#4263fc]"
-            )}
-          >
-            {number}
-          </span>
-          <div>
-            <p className="type-caption font-latin font-semibold uppercase tracking-[0.14em] text-isds">
-              {course.latin ?? "ISDS Course"}
-            </p>
-            <h2 className="type-h2 mt-1 text-navy">{course.name}</h2>
-          </div>
-        </Reveal>
-
         <div className="flex flex-col gap-6">
           <Reveal><CourseHeaderPanel course={course} /></Reveal>
+          <PosterBlock course={course} />
           <IntroGoalBlock course={course} />
           <OutcomesBlock course={course} />
 
@@ -568,132 +625,117 @@ function CourseSection({ course, number }: { course: Course; number: number }) {
 }
 
 /* ===========================================================================
-   ناوبری سریع بین دوره‌ها — کارت‌های پرش
-   =========================================================================== */
-
-function CourseQuickNav() {
-  return (
-    <div className="border-b border-border bg-paper">
-      <Container className="flex flex-wrap items-stretch gap-3 py-4">
-        {COURSES.map((course) => {
-          const Icon = COURSE_ICONS[course.id];
-          return (
-            <a
-              key={course.id}
-              href={`#course-${course.id}`}
-              className="surface-card group flex min-w-0 flex-1 items-center gap-3 p-3.5 sm:p-4"
-            >
-              <IconTile icon={Icon} accent={COURSE_TILES[course.id]} size="sm" />
-              <span className="min-w-0">
-                <span className="block truncate text-sm font-bold text-navy transition-colors group-hover:text-isds">
-                  {course.name}
-                </span>
-                <span className="type-caption flex items-center gap-1 text-slate">
-                  <Clock className="h-3 w-3" aria-hidden="true" />
-                  {course.duration}
-                </span>
-              </span>
-            </a>
-          );
-        })}
-      </Container>
-    </div>
-  );
-}
-
-/* ===========================================================================
-   صفحه آموزش — ترکیب نهایی
+   صفحه جزئیات یک دوره — /training/:courseId
    =========================================================================== */
 
 export function TrainingPage() {
-  const { search } = useLocation();
+  const { courseId } = useParams<{ courseId: string }>();
+  const course = COURSES.find((c) => c.id === courseId);
 
   usePageMeta(
-    "دوره‌های آموزشی هوش مصنوعی ISDS — اتوماسیون کسب‌وکار، ریسرچ‌لب و هوش مصنوعی برای همه",
-    "دوره‌های رسمی مرکز سیستم‌های اطلاعات و علوم داده شریف با گواهینامه معتبر: اتوماسیون هوشمند کسب‌وکار با ایجنت‌های هوش مصنوعی (۲۵ ساعت)، ریسرچ‌لب پژوهش هوشمند (۲۰ ساعت) و هوش مصنوعی برای همه (۱۶ ساعت)."
+    course ? `${course.name} | دوره‌های آموزشی ISDS` : "دوره‌های آموزشی ISDS",
+    course?.lead ?? "دوره‌های تخصصی مرکز سیستم‌های اطلاعات و علوم داده شریف"
   );
 
-  /* اسکرول به دوره انتخاب‌شده از کوئری (?course=automation) */
-  useEffect(() => {
-    const match = search.match(/course=(automation|researchlab|ai4all)/);
-    if (match) {
-      const el = document.getElementById(`course-${match[1]}`);
-      if (el) {
-        /* تأخیر کوتاه تا رندر کامل شود */
-        window.setTimeout(() => {
-          el.scrollIntoView({ behavior: "smooth", block: "start" });
-        }, 350);
-      }
-    }
-  }, [search]);
+  if (!course) return <Navigate to="/training" replace />;
+
+  const others = COURSES.filter((c) => c.id !== course.id);
 
   return (
     <div>
       <PageHero
-        breadcrumb={[{ label: "خانه", href: "/" }, { label: "آموزش" }]}
-        kicker="Training"
-        title="آموزش و توانمندسازی هوشمند"
-        latinTitle="ISDS Training Programs"
-        lead="آموزش در ISDS با رویکرد عملی، کارگاهی و پروژه‌محور طراحی شده است؛ هدف همه دوره‌ها یکی است: تبدیل دانش به توان عملیاتی برای سازمان‌ها، پژوهشگران و عموم کاربران."
+        breadcrumb={[
+          { label: "خانه", href: "/" },
+          { label: "آموزش", href: "/training" },
+          { label: course.name },
+        ]}
+        kicker="Training Program"
+        title={course.name}
+        latinTitle={course.latin ?? "ISDS Course"}
+        lead={course.lead}
       >
         <div className="flex flex-wrap gap-3">
           <span className="inline-flex items-center gap-2 rounded-xl bg-white/10 px-4 py-2.5 text-sm font-bold text-white ring-1 ring-white/15">
-            <GraduationCap className="h-4 w-4 text-[#a9baff]" aria-hidden="true" />
-            {toFa(COURSES.length)} دوره تخصصی
-          </span>
-          <span className="inline-flex items-center gap-2 rounded-xl bg-white/10 px-4 py-2.5 text-sm font-bold text-white ring-1 ring-white/15">
             <Clock className="h-4 w-4 text-[#a9baff]" aria-hidden="true" />
-            مجموع {toFa(61)} ساعت آموزش
+            {course.duration}
           </span>
+          {course.startDate ? (
+            <span className="inline-flex items-center gap-2 rounded-xl bg-white/10 px-4 py-2.5 text-sm font-bold text-white ring-1 ring-white/15">
+              <CalendarDays className="h-4 w-4 text-[#a9baff]" aria-hidden="true" />
+              {course.startDate}
+            </span>
+          ) : null}
           <span className="inline-flex items-center gap-2 rounded-xl bg-white/10 px-4 py-2.5 text-sm font-bold text-white ring-1 ring-white/15">
             <Users className="h-4 w-4 text-[#a9baff]" aria-hidden="true" />
-            از مدیران تا پژوهشگران و عموم کاربران
+            {course.audience}
           </span>
         </div>
       </PageHero>
 
-      <CourseQuickNav />
+      <CourseSection course={course} />
 
-      {COURSES.map((course, i) => (
-        <CourseSection key={course.id} course={course} number={i + 1} />
-      ))}
-
-      {/* بخش آموزش سازمانی و وبینار — مسیرهای تکمیلی */}
-      <Section tone="paper" ariaLabel="مسیرهای تکمیلی آموزش">
+      {/* سایر دوره‌ها */}
+      <Section tone="paper" ariaLabel="سایر دوره‌های آموزشی">
         <Container>
-          <div className="grid gap-6 lg:grid-cols-2">
-            <Reveal>
-              <div className="surface-card flex h-full flex-col gap-4 p-6 sm:p-7">
-                <IconTile icon={Building2} accent="isds" size="lg" />
-                <h3 className="type-h3 text-navy">آموزش سازمانی</h3>
-                <p className="type-body text-slate">
-                  دوره‌های آموزشی سفارشی برای سازمان‌ها؛ متناسب با داده، فرایندها و اهداف هر سازمان
-                  طراحی می‌شوند تا تیم‌ها بتوانند به‌صورت عملی از قابلیت‌های هوش مصنوعی و علوم داده
-                  در کار روزانه استفاده کنند — از سواد داده و هوش مصنوعی برای مدیران تا گفت‌وگو با
-                  داده و داشبوردهای مدیریتی.
-                </p>
-              </div>
-            </Reveal>
-            <Reveal delay={0.08}>
-              <div className="surface-card flex h-full flex-col gap-4 p-6 sm:p-7">
-                <IconTile icon={BookOpen} accent="violet" size="lg" />
-                <h3 className="type-h3 text-navy">وبینار و رویداد</h3>
-                <p className="type-body text-slate">
-                  وبینارهای تخصصی و رویدادهای علمی برای به‌روز نگه‌داشتن جامعه متخصصان و مدیران؛
-                  شامل روندهای نوین هوش مصنوعی، تجربه‌های عملیاتی‌سازی، هوش مصنوعی فیزیکی و
-                  گفت‌وگوی صنعت و دانشگاه.
-                </p>
-              </div>
-            </Reveal>
+          <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
+            <div>
+              <p className="type-caption font-latin font-semibold uppercase tracking-[0.14em] text-isds">
+                More Programs
+              </p>
+              <h2 className="type-h2 mt-1 text-navy">دوره‌های دیگر ISDS</h2>
+            </div>
+            <Link
+              to="/training"
+              className="hidden min-h-11 items-center gap-2 font-bold text-isds sm:inline-flex"
+            >
+              همه دوره‌ها
+              <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+            </Link>
+          </div>
+          <div className="grid gap-5 md:grid-cols-2">
+            {others.map((c) => {
+              const Icon = COURSE_ICONS[c.id];
+              return (
+                <Link
+                  key={c.id}
+                  to={`/training/${c.id}`}
+                  className="surface-card group flex items-center gap-4 p-5"
+                >
+                  <IconTile icon={Icon} accent={COURSE_TILES[c.id]} size="md" />
+                  <span className="min-w-0 flex-1">
+                    <span className="block truncate text-base font-bold text-navy transition-colors group-hover:text-isds">
+                      {c.name}
+                    </span>
+                    <span className="type-caption mt-1 flex flex-wrap items-center gap-3 text-slate">
+                      <span className="inline-flex items-center gap-1">
+                        <Clock className="h-3 w-3" aria-hidden="true" />
+                        {c.duration}
+                      </span>
+                      {c.startDate ? (
+                        <span className="inline-flex items-center gap-1">
+                          <CalendarDays className="h-3 w-3" aria-hidden="true" />
+                          {c.startDate}
+                        </span>
+                      ) : null}
+                    </span>
+                  </span>
+                  <ArrowLeft
+                    className="h-5 w-5 shrink-0 text-isds transition-transform group-hover:-translate-x-1"
+                    aria-hidden="true"
+                  />
+                </Link>
+              );
+            })}
           </div>
         </Container>
       </Section>
 
       <CtaBand
-        title="برای ثبت‌نام و مشاوره دوره‌ها با ما در ارتباط باشید"
+        title="برای ثبت‌نام و مشاوره این دوره با ما در ارتباط باشید"
         description="برای اطلاع از شهریه، تاریخ برگزاری و طراحی مسیر آموزشی مناسب، با تیم آموزش ISDS در تماس باشید."
         primaryLabel="تماس با ما"
-        secondaryLabel="مشاهده محصولات"
+        secondaryLabel="بازگشت به دوره‌ها"
+        secondaryHref="/training"
       />
     </div>
   );

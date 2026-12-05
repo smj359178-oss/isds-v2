@@ -40,7 +40,7 @@ export function CtaBand({
         className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_60%_70%_at_50%_110%,rgba(66,99,252,0.16),transparent_70%)]"
       />
 
-      <Container className="relative py-14 sm:py-18">
+      <Container className="relative py-12 sm:py-16">
         <Reveal className="flex flex-col items-center gap-6 text-center">
           <h2 className="type-h2 max-w-2xl text-white">{title}</h2>
           <p className="type-body max-w-2xl text-white/75">{description}</p>

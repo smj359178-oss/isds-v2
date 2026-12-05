@@ -15,13 +15,11 @@ import {
   Activity,
   ArrowDown,
   ArrowLeft,
-  AudioLines,
   BrainCircuit,
   Building2,
   FileText,
   GraduationCap,
   HeartPulse,
-  MessagesSquare,
   Mic,
   PenTool,
   Presentation,
@@ -118,7 +116,7 @@ const COMMAND_CHIPS = [
   { icon: Mic, label: "دستیار صوتی هوشمند", href: "/products/axon" },
   { icon: FileText, label: "خلاصه‌سازی اسناد و گزارش", href: "/products/jana" },
   { icon: BrainCircuit, label: "اتصال هوش مصنوعی به دانش سازمان (RAG)", href: "/products/nexus" },
-  { icon: Workflow, label: "اتوماسیون فرایندهای کسب‌وکار", href: "/training?course=automation" },
+  { icon: Workflow, label: "اتوماسیون فرایندهای کسب‌وکار", href: "/training/automation" },
 ] as const;
 
 /* ===========================================================================
@@ -157,13 +155,13 @@ function MoreLink({ to, children, tone = "light" }: { to: string; children: Reac
 function CommandPanel() {
   return (
     <div className="relative">
-      <div className="surface-card shadow-enterprise-lg relative overflow-hidden p-6 sm:p-7">
+      <div className="glass-card relative overflow-hidden rounded-3xl p-6 sm:p-7">
         {/* شبکه داده برند */}
-        <DataNetwork tone="navy" opacity={0.1} nodes={22} seed={11} />
+        <DataNetwork tone="navy" opacity={0.08} nodes={22} seed={11} />
 
         <div className="relative">
           {/* سربرگ پنل */}
-          <div className="flex items-center justify-between gap-3 border-b border-border pb-4">
+          <div className="flex items-center justify-between gap-3 border-b border-border/80 pb-4">
             <div className="flex items-center gap-2.5">
               <span aria-hidden="true" className="h-2 w-2 animate-pulse-dot rounded-full bg-signal-green" />
               <p className="text-sm font-bold text-navy">دستیار هوشمند شریف</p>
@@ -173,36 +171,23 @@ function CommandPanel() {
             </span>
           </div>
 
-          {/* باکس فرمان — شبیه ورودی دستیار سکو */}
-          <div className="mt-5 rounded-2xl border-2 border-isds/30 bg-gradient-to-b from-isds/[0.04] to-transparent p-4 shadow-soft transition-colors">
+          {/* باکس فرمان — ورودی واقعی و قابل کلیک */}
+          <Link
+            to="/contact"
+            className="group mt-5 block rounded-2xl border border-border bg-white p-4 shadow-soft transition-all hover:border-isds/40 hover:shadow-enterprise"
+          >
             <div className="flex items-center justify-between gap-3">
               <p className="type-body flex items-center gap-2 font-semibold text-navy">
                 <Sparkles className="h-4.5 w-4.5 shrink-0 text-isds" aria-hidden="true" />
                 سازمان شما، هوشمندسازی چه چیزی نیاز دارد؟
               </p>
-              <span className="hidden h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-isds to-navy text-white shadow-soft sm:inline-flex">
+              <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-isds to-violet text-white shadow-soft transition-transform group-hover:-translate-x-1">
                 <ArrowLeft className="h-4.5 w-4.5" aria-hidden="true" />
               </span>
             </div>
-            {/* نوار پیوست‌های شبیه‌سازی‌شده */}
-            <div className="mt-4 flex flex-wrap items-center gap-2">
-              {[
-                { icon: Mic, label: "پیام صوتی" },
-                { icon: FileText, label: "پیوست" },
-                { icon: AudioLines, label: "دستیار صوتی" },
-              ].map(({ icon: Icon, label }) => (
-                <span
-                  key={label}
-                  className="inline-flex items-center gap-1.5 rounded-lg border border-border bg-white px-2.5 py-1.5 text-xs font-semibold text-slate"
-                >
-                  <Icon className="h-3.5 w-3.5 text-isds" aria-hidden="true" />
-                  {label}
-                </span>
-              ))}
-            </div>
-          </div>
+          </Link>
 
-          {/* چیپ‌های پیشنهاد */}
+          {/* چیپ‌های پیشنهاد — همه به صفحات واقعی وصل‌اند */}
           <div className="mt-5">
             <p className="type-caption mb-2.5 text-slate">یا مستقیم به یکی از بخش‌ها بروید:</p>
             <div className="flex flex-wrap gap-2">
@@ -219,16 +204,6 @@ function CommandPanel() {
             </div>
           </div>
         </div>
-      </div>
-
-      {/* دو نشان اطلاعاتی اطراف پنل */}
-      <div className="absolute -top-4 start-6 z-10 inline-flex items-center gap-1.5 rounded-xl border border-border bg-white px-3.5 py-2 text-xs font-bold text-navy shadow-enterprise">
-        <MessagesSquare className="h-3.5 w-3.5 text-isds" aria-hidden="true" />
-        گفت‌وگو با داده
-      </div>
-      <div className="absolute -bottom-4 end-6 z-10 inline-flex items-center gap-1.5 rounded-xl border border-border bg-white px-3.5 py-2 text-xs font-bold text-navy shadow-enterprise">
-        <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-signal-green" />
-        پایش و هشدار لحظه‌ای
       </div>
     </div>
   );
@@ -519,7 +494,7 @@ function CourseCard({ course, i }: { course: Course; i: number }) {
   return (
     <Reveal className="h-full" delay={i * 0.08}>
       <Link
-        to={`/training?course=${course.id}`}
+        to={`/training/${course.id}`}
         aria-label={`جزئیات دوره ${course.name}`}
         className="surface-card group relative flex h-full flex-col gap-4 overflow-hidden p-6 transition-transform duration-300 hover:-translate-y-1.5"
       >

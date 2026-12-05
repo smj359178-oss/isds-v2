@@ -58,11 +58,19 @@ export interface Course {
   outcomes: string[];
   parts: CoursePart[];
   sessions: CourseSession[];
-  approaches?: string[];
+  approaches?: { title: string; description: string }[];
   outputs?: { title: string; description: string }[];
   toolsNote?: string;
   scientificSecretary?: string;
   instructors: { name: string; title: string }[];
+  /** زمان‌بندی برگزاری (اختیاری) */
+  startDate?: string;
+  /** شهریه دوره (اختیاری) */
+  tuition?: string;
+  /** پوستر رسمی دوره (اختیاری) */
+  poster?: string;
+  /** فایل سرفصل قابل دانلود (اختیاری) */
+  download?: string;
   accent: "isds" | "violet" | "green";
   icon: "workflow" | "research" | "sparkles";
 }
@@ -126,21 +134,27 @@ const AUTOMATION: Course = {
   ],
   sessions: [],
   instructors: [],
+  download: "/pdf/business-automation-25h.pdf",
+  accent: "isds",
+  icon: "workflow",
 };
 
 /* ================================================================
-   دوره ۲ — ریسرچ‌لب: پژوهش هوشمند
+   دوره ۲ — ریسرچ‌لب: پژوهش در عصر هوش مصنوعی
    ================================================================ */
 
 const RESEARCHLAB: Course = {
   id: "researchlab",
   index: 2,
-  name: "ریسرچ‌لب: پژوهش هوشمند",
-  latin: "Research Lab: Smart Research",
-  lead: "از ایده تا مقاله سطح Q1 با جعبه‌ابزار هوش مصنوعی — پروژه واقعی پژوهشی شما",
+  name: "ریسرچ‌لب: پژوهش در عصر هوش مصنوعی",
+  latin: "AI Research Lab",
+  lead: "از کشف ایده تا نگارش مقالات علمی بین‌المللی — ۸ جلسه، ۲۰ ساعت",
   duration: "۲۰ ساعت",
   format: "مجازی — کارگاهی، مسئله‌محور و پروژه‌محور",
   certificate: "از دانشگاه علامه طباطبائی و مرکز هوش مصنوعی دانشگاه شریف",
+  startDate: "۱۳ بهمن تا ۶ اسفند",
+  tuition: "دانشجویان علامه طباطبائی: ۱٫۵ میلیون تومان | سایر شرکت‌کنندگان: ۲ میلیون تومان",
+  poster: "/training/ai-research-lab.jpg",
   prerequisite: "آشنایی اولیه با روش تحقیق و اصول نگارش علمی",
   audience: "اعضای هیئت‌علمی، پژوهشگران، دانشجویان ارشد و دکتری",
   intro:
@@ -637,7 +651,16 @@ const AI4ALL: Course = {
       duration: "۲ ساعت",
     },
   ],
-  instructors: [],
+  scientificSecretary: "دکتر سعید خلج",
+  instructors: [
+    { name: "دکتر حمیدرضا مقامی", title: "عضو هیئت‌علمی دانشگاه علامه طباطبائی" },
+    { name: "دکتر میرنجاتی", title: "استاد دوره" },
+    { name: "دکتر فرمند فرزین", title: "دکترای تکنولوژی آموزشی — استاد مدعو دانشگاه‌های مختلف" },
+    { name: "دکتر مریم رجبیان ده‌زیره", title: "عضو هیئت‌علمی دانشگاه اصفهان" },
+    { name: "دکتر نجاتی", title: "استاد دوره" },
+  ],
+  accent: "green",
+  icon: "sparkles",
 };
 
 /* ================================================================

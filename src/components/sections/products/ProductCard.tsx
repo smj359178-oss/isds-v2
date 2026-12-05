@@ -7,8 +7,9 @@ import type { Product } from "@/data/products";
 import { cx } from "@/lib/persian";
 
 /* ===========================================================================
-   کارت محصول + توکن‌های بصری accent — مشترک بین فهرست، خانه و جزئیات محصولات
-   کارت تخت سازمانی با نوار رنگی accent و واکنش هاور تمیز
+   کارت محصول — نسخه ۳ (Material-inspired)
+   کارت تخت با تایل آیکون گرادیانی، سطح تونال و واکنش هاور تمیز؛
+   بدون نوار رنگی بالای کارت.
    =========================================================================== */
 
 export type ProductAccent = Product["accent"];
@@ -22,13 +23,13 @@ export const PRODUCT_ICONS: Record<string, LucideIcon> = {
   BarChart3,
 };
 
-/** نوار رنگی بالای کارت بر اساس accent محصول */
-export const ACCENT_BAR: Record<ProductAccent, string> = {
-  navy: "bg-navy",
-  isds: "bg-isds",
-  royal: "bg-royal",
-  green: "bg-signal-green",
-  orange: "bg-signal-orange",
+/** تایل گرادیانی آیکون بر اساس accent محصول */
+const ACCENT_TILE: Record<ProductAccent, string> = {
+  navy: "tile-navy",
+  isds: "tile-isds",
+  royal: "tile-violet",
+  green: "tile-green",
+  orange: "tile-orange",
 };
 
 /** مربع آیکون با پس‌زمینه ملایم accent */
@@ -63,37 +64,39 @@ export function ProductCard({
       to={`/products/${product.slug}`}
       aria-label={`جزئیات محصول ${product.name}`}
       className={cx(
-        "surface-card group relative flex h-full flex-col overflow-hidden transition-transform duration-300 hover:-translate-y-1.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-isds",
+        "surface-card group relative flex h-full flex-col overflow-hidden transition-all duration-300 hover:-translate-y-1.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-isds",
         className
       )}
     >
-      {/* نوار رنگی accent */}
-      <span
-        className={cx("h-1.5 w-full", ACCENT_BAR[product.accent])}
+      {/* هاله تونال ملایم — جایگزین نوار رنگی بالای کارت */}
+      <div
         aria-hidden="true"
+        className="pointer-events-none absolute -end-12 -top-16 h-40 w-40 rounded-full bg-isds/[0.06] blur-2xl transition-colors duration-300 group-hover:bg-isds/[0.12]"
       />
 
-      <div className="flex flex-1 flex-col gap-6 p-6">
-        {/* سربرگ: آیکون، نام لاتین و نشان وضعیت */}
-        <div className="flex flex-wrap items-start justify-between gap-4">
-          <div className="flex items-center gap-4">
+      <div className="relative flex flex-1 flex-col gap-5 p-6">
+        {/* سربرگ: آیکون، نام و نشان وضعیت */}
+        <div className="flex flex-wrap items-start justify-between gap-3">
+          <div className="flex items-center gap-3.5">
             <span
               className={cx(
-                "inline-flex h-14 w-14 shrink-0 items-center justify-center rounded-xl transition-transform duration-300 group-hover:scale-110",
-                ACCENT_ICON_SOFT[product.accent]
+                "tile-gradient inline-flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl transition-transform duration-300 group-hover:scale-105 group-hover:-rotate-3",
+                ACCENT_TILE[product.accent]
               )}
             >
-              <Icon className="h-7 w-7" strokeWidth={1.8} aria-hidden="true" />
+              <Icon className="h-7 w-7" strokeWidth={1.9} aria-hidden="true" />
             </span>
-            <div className="flex flex-col gap-1">
-              <h2 className="type-h3 text-navy">{product.name}</h2>
-              <span className="font-latin text-sm text-slate">{product.latinName}</span>
+            <div className="flex min-w-0 flex-col gap-1">
+              <h2 className="type-h3 text-navy transition-colors group-hover:text-isds">
+                {product.name}
+              </h2>
+              <span className="font-latin truncate text-xs text-slate">{product.latinName}</span>
             </div>
           </div>
           {product.status ? (
             <span
               className={cx(
-                "type-caption inline-flex shrink-0 items-center rounded-full border px-3 py-1 font-medium",
+                "type-caption inline-flex shrink-0 items-center rounded-full border px-2.5 py-1 text-[0.7rem] font-bold",
                 ACCENT_STATUS[product.accent]
               )}
             >
@@ -103,11 +106,13 @@ export function ProductCard({
         </div>
 
         {/* شعار و خلاصه محصول */}
-        <p className="text-base font-semibold text-navy sm:text-lg">{product.tagline}</p>
+        <p className="text-base font-bold leading-relaxed text-navy sm:text-[1.05rem]">
+          {product.tagline}
+        </p>
         <p className="type-body line-clamp-3 text-slate">{product.summary}</p>
 
-        {/* لینک جزئیات — کل کارت کلیک‌پذیر است */}
-        <span className="mt-auto inline-flex min-h-11 items-center gap-2 font-semibold text-isds">
+        {/* لینک جزئیات */}
+        <span className="mt-auto inline-flex min-h-11 items-center gap-2 font-bold text-isds">
           مشاهده جزئیات
           <ArrowLeft
             className="h-4.5 w-4.5 transition-transform duration-300 group-hover:-translate-x-1.5"

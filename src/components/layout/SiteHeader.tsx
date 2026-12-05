@@ -93,7 +93,7 @@ function DesktopMegaMenu({ item, active }: { item: NavItem; active: boolean }) {
                   /* برای دوره‌ها: آیکون + نشان مدت */
                   const courseId = isTraining
                     ? (Object.keys(COURSE_ICONS) as Array<keyof typeof COURSE_ICONS>).find(
-                        (k) => child.href.includes(`course=${k}`)
+                        (k) => child.href.endsWith(`/training/${k}`)
                       )
                     : undefined;
                   const CourseIcon = courseId ? COURSE_ICONS[courseId] : null;
@@ -164,33 +164,6 @@ function DesktopMegaMenu({ item, active }: { item: NavItem; active: boolean }) {
   );
 }
 
-/* نوار اطلاع‌رسانی بالایی */
-function TopStrip() {
-  return (
-    <div className="relative overflow-hidden bg-gradient-to-l from-navy-dark via-royal to-navy text-white">
-      <Container className="relative flex h-9 items-center justify-between gap-3">
-        <p className="flex min-w-0 items-center gap-2 truncate text-xs font-semibold text-white/90">
-          <Sparkles className="h-3.5 w-3.5 shrink-0 text-amber" aria-hidden="true" />
-          <span className="truncate">ثبت‌نام دوره‌های تخصصی هوش مصنوعی — زمستان ۱۴۰۴</span>
-        </p>
-        <Link
-          to="/training"
-          className="group inline-flex shrink-0 items-center gap-1.5 text-xs font-bold text-white transition-colors hover:text-white/80"
-        >
-          <span className="hidden sm:inline">مشاهده دوره‌ها</span>
-          <span className="sm:hidden">دوره‌ها</span>
-          <ArrowLeft className="h-3.5 w-3.5 transition-transform duration-300 group-hover:-translate-x-1" aria-hidden="true" />
-        </Link>
-      </Container>
-      {/* درخشش ظریف */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-y-0 start-1/3 w-40 bg-gradient-to-l from-transparent via-white/10 to-transparent"
-      />
-    </div>
-  );
-}
-
 export function SiteHeader() {
   const { pathname } = useLocation();
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -224,18 +197,15 @@ export function SiteHeader() {
 
   return (
     <>
-      {/* نوار اطلاع‌رسانی — با اسکرول خارج می‌شود */}
-      <TopStrip />
-
       <div className="sticky top-0 z-50 w-full">
       {/* هدر شیشه‌ای اصلی */}
       <div
         className={cx(
-          "glass-header w-full transition-shadow duration-300",
-          scrolled ? "shadow-[0_6px_24px_-12px_rgba(16,45,109,0.28)]" : ""
+          "glass-header w-full border-b border-white/60 transition-shadow duration-300",
+          scrolled ? "shadow-[0_8px_30px_-16px_rgba(16,45,109,0.32)]" : ""
         )}
       >
-        <Container className="flex h-[4.25rem] items-center justify-between gap-4">
+        <Container className="flex h-20 items-center justify-between gap-4">
           <LogoLink variant="color" size="md" />
 
           {/* ناوبری دسکتاپ */}
@@ -317,7 +287,7 @@ export function SiteHeader() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}
             transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
-            className="fixed inset-x-0 bottom-0 top-[4.25rem] z-40 flex flex-col overflow-hidden bg-paper lg:hidden"
+            className="fixed inset-x-0 bottom-0 top-20 z-40 flex flex-col overflow-hidden bg-paper lg:hidden"
           >
             <nav
               aria-label="ناوبری موبایل"

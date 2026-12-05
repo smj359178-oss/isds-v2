@@ -23,9 +23,9 @@ interface LogoProps {
 
 /* لوگوی رسمی: نسبت ابعاد برداری ۲۴۰٫۹ × ۱۵۵٫۹ (حدود ۱٫۵۵:۱) */
 const SIZE_MAP: Record<LogoSize, { h: number; className: string }> = {
-  sm: { h: 30, className: "h-7" },
-  md: { h: 44, className: "h-10 sm:h-11" },
-  lg: { h: 64, className: "h-14" },
+  sm: { h: 34, className: "h-8" },
+  md: { h: 56, className: "h-12 sm:h-14" },
+  lg: { h: 76, className: "h-16 sm:h-[4.75rem]" },
 };
 
 export function Logo({

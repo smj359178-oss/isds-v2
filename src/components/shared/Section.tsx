@@ -2,7 +2,6 @@
 
 import type { ReactNode } from "react";
 import { cx } from "@/lib/persian";
-import { NumberingRing } from "@/components/brand/SectionNumber";
 import { Reveal } from "./Reveal";
 
 /* ===========================================================================
@@ -60,7 +59,7 @@ export function Section({
       aria-label={ariaLabel}
       className={cx("relative overflow-hidden", TONE_MAP[tone], className)}
     >
-      <div className={cx("relative", flush ? "" : "py-16 sm:py-20 lg:py-24")}>
+      <div className={cx("relative", flush ? "" : "py-12 sm:py-16 lg:py-20")}>
         {children}
       </div>
     </section>
@@ -80,7 +79,6 @@ interface SectionHeadingProps {
 
 /** عنوان استاندارد بخش: حلقه شماره + کیکر لاتین + عنوان + توضیح */
 export function SectionHeading({
-  number,
   kicker,
   title,
   description,
@@ -92,50 +90,26 @@ export function SectionHeading({
   return (
     <Reveal
       className={cx(
-        "mb-10 flex flex-col gap-4 sm:mb-14",
+        "mb-8 flex flex-col gap-3 sm:mb-10",
         align === "center" ? "items-center text-center" : "items-start",
         className
       )}
     >
-      <div
-        className={cx(
-          "flex items-center gap-4",
-          align === "center" ? "flex-col" : "flex-row"
-        )}
-      >
-        {number !== undefined ? (
-          <NumberingRing number={number} tone={isWhite ? "white" : "navy"} />
-        ) : null}
-        <div className={cx(align === "center" ? "flex flex-col items-center" : "")}>
-          {kicker ? (
-            <span
-              className={cx(
-                "type-caption font-latin inline-flex items-center gap-2 font-semibold uppercase tracking-[0.14em]",
-                isWhite ? "text-isds" : "text-isds"
-              )}
-            >
-              <span
-                aria-hidden="true"
-                className="inline-block h-1.5 w-1.5 rounded-full bg-isds"
-              />
-              {kicker}
-              <span
-                aria-hidden="true"
-                className="hidden h-px w-10 bg-isds/40 sm:inline-block"
-              />
-            </span>
-          ) : null}
-          <h2
-            className={cx(
-              "type-h2",
-              isWhite ? "text-white" : "text-navy",
-              align === "center" && number !== undefined ? "mt-3" : kicker ? "mt-2" : ""
-            )}
-          >
-            {title}
-          </h2>
-        </div>
-      </div>
+      {kicker ? (
+        <span
+          className={cx(
+            "type-caption font-latin inline-flex items-center gap-2 rounded-full px-3 py-1 font-bold uppercase tracking-[0.16em]",
+            isWhite
+              ? "bg-white/10 text-[#a9baff]"
+              : "bg-isds/[0.08] text-isds"
+          )}
+        >
+          {kicker}
+        </span>
+      ) : null}
+      <h2 className={cx("type-h2", isWhite ? "text-white" : "text-navy")}>
+        {title}
+      </h2>
       {description ? (
         <p
           className={cx(
