@@ -9,20 +9,33 @@ import { db } from "@/lib/db";
    =========================================================================== */
 
 const contactSchema = z.object({
-  name: z.string().trim().min(2, "نام باید حداقل ۲ نویسه باشد").max(120),
-  email: z.string().trim().email("ایمیل معتبر نیست").max(254),
+  name: z
+    .string()
+    .trim()
+    .min(2, "نام باید حداقل ۲ نویسه باشد")
+    .max(120, "نام نمی‌تواند بیشتر از ۱۲۰ نویسه باشد"),
+  email: z
+    .string()
+    .trim()
+    .email("ایمیل معتبر نیست")
+    .max(254, "نشانی ایمیل طولانی‌تر از حد مجاز است"),
   phone: z
     .string()
     .trim()
-    .max(30)
+    .max(30, "شماره تماس طولانی‌تر از حد مجاز است")
     .optional()
     .or(z.literal("")),
-  subject: z.string().trim().max(200).optional().or(z.literal("")),
+  subject: z
+    .string()
+    .trim()
+    .max(200, "موضوع نمی‌تواند بیشتر از ۲۰۰ نویسه باشد")
+    .optional()
+    .or(z.literal("")),
   message: z
     .string()
     .trim()
     .min(10, "متن پیام باید حداقل ۱۰ نویسه باشد")
-    .max(4000),
+    .max(4000, "متن پیام نمی‌تواند بیشتر از ۴۰۰۰ نویسه باشد"),
 });
 
 /** محدودیت نرخ ساده در حافظه — جلوگیری از اسپم */
@@ -32,8 +45,19 @@ const hits = new Map<string, number[]>();
 
 function rateLimited(key: string): boolean {
   const now = Date.now();
+  /* پاک‌سازی دوره‌ای کلیدهای منقضی‌شده برای جلوگیری از رشد بی‌رویه حافظه */
+  if (hits.size > 500) {
+    for (const [k, timestamps] of hits) {
+      const fresh = timestamps.filter((t) => now - t < WINDOW_MS);
+      if (fresh.length === 0) hits.delete(k);
+      else hits.set(k, fresh);
+    }
+  }
   const list = (hits.get(key) ?? []).filter((t) => now - t < WINDOW_MS);
-  if (list.length >= MAX_PER_WINDOW) return true;
+  if (list.length >= MAX_PER_WINDOW) {
+    hits.set(key, list);
+    return true;
+  }
   list.push(now);
   hits.set(key, list);
   return false;
@@ -61,7 +85,12 @@ function ensureSchema(): Promise<void> {
           "createdAt" DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
         );
       `)
-      .then(() => undefined);
+      .then(() => undefined)
+      .catch((err) => {
+        /* در صورت خطای موقت، کش ریست شود تا درخواست بعدی دوباره تلاش کند */
+        schemaReady = null;
+        throw err;
+      });
   }
   return schemaReady;
 }

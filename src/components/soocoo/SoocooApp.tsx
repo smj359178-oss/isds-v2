@@ -3,7 +3,8 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { cx } from "@/lib/persian";
-import { SoocooContext } from "./context";
+import { usePageMeta } from "@/components/router/usePageMeta";
+import { PAGE_META, SoocooContext } from "./context";
 import type { PageKey } from "./data";
 import { Sidebar } from "./Sidebar";
 import { Topbar } from "./Topbar";
@@ -47,6 +48,11 @@ export function SoocooApp() {
   const [membersOpen, setMembersOpen] = useState(false);
   const [createOpen, setCreateOpen] = useState(false);
   const [paletteOpen, setPaletteOpen] = useState(false);
+
+  usePageMeta(
+    `${PAGE_META[page].title} — سکو`,
+    "داشبورد سکوی یکپارچه هوش مصنوعی سازمانی شریف (ISDS)"
+  );
 
   const toggleTheme = useCallback(() => {
     setTheme((t) => {

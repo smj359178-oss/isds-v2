@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   ArrowLeft,
   Clock,
@@ -42,13 +42,21 @@ const ACTIVITY_META: Record<string, { tone: TileTone; icon: typeof Grid2x2; page
 
 export function HomePage() {
   const { go } = useSoocoo();
-  const [prompt, setPrompt] = useState("یک چت‌بات می‌خواهم که به سؤالات آبینه‌نامه آموزش جواب بدهد");
+  const [prompt, setPrompt] = useState("یک چت‌بات می‌خواهم که به سؤالات آیین‌نامه آموزش جواب بدهد");
   const [sending, setSending] = useState(false);
+  const timerRef = useRef<number | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (timerRef.current !== null) window.clearTimeout(timerRef.current);
+    };
+  }, []);
 
   const send = () => {
     if (!prompt.trim() || sending) return;
     setSending(true);
-    window.setTimeout(() => {
+    timerRef.current = window.setTimeout(() => {
+      timerRef.current = null;
       setSending(false);
       toast({
         title: "درخواست ارسال شد",

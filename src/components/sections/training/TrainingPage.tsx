@@ -202,8 +202,8 @@ function OutcomesBlock({ course }: { course: Course }) {
 function PartToolsTable({ tools }: { tools: NonNullable<CoursePart["tools"]> }) {
   if (tools.length === 0) return null;
   return (
-    <div className="overflow-hidden rounded-xl border border-border">
-      <table className="w-full text-sm">
+    <div className="overflow-x-auto rounded-xl border border-border">
+      <table className="w-full min-w-[28rem] text-sm">
         <thead>
           <tr className="bg-navy-50 text-navy">
             <th className="px-4 py-2.5 text-start text-xs font-bold">ابزار</th>
@@ -474,7 +474,7 @@ function SessionsBlock({ course }: { course: Course }) {
               {i < course.sessions.length - 1 ? (
                 <span
                   aria-hidden="true"
-                  className="absolute end-[1.05rem] top-10 bottom-0 w-px bg-gradient-to-b from-isds/40 to-border"
+                  className="absolute start-[1.05rem] top-10 bottom-0 w-px bg-gradient-to-b from-isds/40 to-border"
                 />
               ) : null}
               {/* شماره جلسه */}
@@ -564,7 +564,7 @@ function PosterBlock({ course }: { course: Course }) {
             </p>
             <Link
               to="/contact"
-              className="btn-primary mt-5 inline-flex min-h-11 items-center gap-2 px-5"
+              className="mt-5 inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-gradient-to-l from-isds via-royal to-navy px-5 text-sm font-bold text-white shadow-soft transition-all hover:shadow-enterprise hover:brightness-110 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-isds"
             >
               درخواست ثبت‌نام
               <ArrowLeft className="h-4 w-4" aria-hidden="true" />
@@ -633,7 +633,7 @@ export function TrainingPage() {
   const course = COURSES.find((c) => c.id === courseId);
 
   usePageMeta(
-    course ? `${course.name} | دوره‌های آموزشی ISDS` : "دوره‌های آموزشی ISDS",
+    course ? `${course.name} — دوره‌های آموزشی` : "دوره‌های آموزشی",
     course?.lead ?? "دوره‌های تخصصی مرکز سیستم‌های اطلاعات و علوم داده شریف"
   );
 

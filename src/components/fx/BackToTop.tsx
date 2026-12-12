@@ -27,8 +27,6 @@ export function BackToTop() {
     window.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" });
   };
 
-  const circumference = 2 * Math.PI * 20;
-
   return (
     <AnimatePresence>
       {visible ? (
@@ -40,7 +38,7 @@ export function BackToTop() {
           transition={{ duration: 0.25, ease: "easeOut" }}
           onClick={scrollToTop}
           aria-label="بازگشت به بالای صفحه"
-          className="fixed bottom-6 start-6 z-[60] inline-flex h-12 w-12 items-center justify-center rounded-full border border-white/15 bg-navy text-white shadow-xl shadow-navy/40 transition-colors hover:bg-royal focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-isds"
+          className="fixed bottom-20 start-4 z-[60] inline-flex h-12 w-12 items-center justify-center rounded-full border border-white/15 bg-navy text-white shadow-xl shadow-navy/40 transition-colors hover:bg-royal focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-isds lg:bottom-6 lg:start-6"
         >
           {/* حلقه پیشرفت اسکرول */}
           <svg
@@ -56,7 +54,6 @@ export function BackToTop() {
               stroke="#4263fc"
               strokeWidth="2.5"
               strokeLinecap="round"
-              strokeDasharray={circumference}
               style={{
                 pathLength: smooth,
               }}

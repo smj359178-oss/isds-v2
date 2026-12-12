@@ -217,21 +217,23 @@ export function ServicesPage() {
             description={SLA.lead}
           />
           <Reveal delay={0.1}>
-            <div className="grid gap-4 sm:grid-cols-2">
+            <ul className="grid gap-4 sm:grid-cols-2">
               {SLA.points.map((point, i) => (
-                <div key={point} className="surface-card-dark p-6">
-                  <div className="flex items-center gap-3">
+                <li key={point} className="surface-card-dark p-6">
+                  <div className="flex items-start gap-3">
                     <span
                       className="type-caption font-latin flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-isds/20 text-[10px] font-bold text-[#9db1ff]"
                       dir="ltr"
                     >
                       {String(i + 1).padStart(2, "0")}
                     </span>
-                    <CheckItem tone="white">{point}</CheckItem>
+                    <ul className="min-w-0 flex-1">
+                      <CheckItem tone="white">{point}</CheckItem>
+                    </ul>
                   </div>
-                </div>
+                </li>
               ))}
-            </div>
+            </ul>
           </Reveal>
         </Container>
       </Section>

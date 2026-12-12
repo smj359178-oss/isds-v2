@@ -2,6 +2,7 @@
 
 import { Bell, CheckCircle2, Cpu, Plus, Search, UserPlus } from "lucide-react";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
+import { toast } from "@/hooks/use-toast";
 import { cx } from "@/lib/persian";
 import { TODAY_LABEL } from "./data";
 import { ScButton } from "./primitives";
@@ -39,8 +40,31 @@ const NOTIFICATIONS = [
 ];
 
 export function Topbar() {
-  const { page, openCreate, openMembers, openPalette } = useSoocoo();
+  const { page, openCreate, openPalette } = useSoocoo();
   const meta = PAGE_META[page];
+
+  const handlePrimaryCta = () => {
+    if (page === "home" || page === "studio") {
+      openCreate();
+      return;
+    }
+    const messages: Record<string, { title: string; description: string }> = {
+      drive: {
+        title: "بارگذاری فایل",
+        description: "فایل‌های خود را بکشید و رها کنید یا از سیستم انتخاب نمایید.",
+      },
+      knowledge: {
+        title: "پایگاه دانش جدید",
+        description: "اسناد PDF، DOCX یا TXT را برای نمایه‌سازی انتخاب کنید.",
+      },
+      code: {
+        title: "محیط برنامه‌نویسی جدید",
+        description: "سخت‌افزار (GPU/CPU) و قالب Jupyter یا VS Code را انتخاب کنید.",
+      },
+    };
+    const info = messages[page];
+    if (info) toast(info);
+  };
 
   return (
     <header className="relative z-30 flex min-h-16 flex-wrap items-center gap-2 border-b border-sc-border bg-sc-surface/70 px-3 py-2 backdrop-blur-xl sm:flex-nowrap sm:gap-3 lg:px-6">
@@ -48,7 +72,7 @@ export function Topbar() {
 
       {/* کنش اصلی وابسته به صفحه */}
       {meta.cta ? (
-        <ScButton onClick={openCreate} className="order-2 sm:order-none">
+        <ScButton onClick={handlePrimaryCta} className="order-2 sm:order-none">
           <Plus className="h-4 w-4" aria-hidden="true" />
           {meta.cta}
         </ScButton>
@@ -122,7 +146,7 @@ export function Topbar() {
           {meta.title}
         </h1>
       </div>
-      <p className="font-latin hidden text-[11px] text-sc-text-3 md:hidden" dir="rtl">
+      <p className="font-latin hidden text-[11px] text-sc-text-3 sm:block md:hidden" dir="rtl">
         {TODAY_LABEL}
       </p>
     </header>

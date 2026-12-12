@@ -12,7 +12,7 @@ import {
   Workflow,
   Zap,
 } from "lucide-react";
-import { cx } from "@/lib/persian";
+import { cx, toFa } from "@/lib/persian";
 import { PROGRAMS } from "../data";
 import type { Program, ProgramType } from "../data";
 import { Chip, ScInput, StatusBadge, TileIcon } from "../primitives";
@@ -80,7 +80,7 @@ export function StudioPage() {
                   type === t ? "bg-white/20 text-white" : "bg-sc-surface-2 text-sc-text-3",
                 )}
               >
-                {counts[t] ?? 0}
+                {toFa(counts[t] ?? 0)}
               </span>
             </button>
           ))}

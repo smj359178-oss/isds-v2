@@ -5,6 +5,7 @@ import { PageHero } from "@/components/shared/PageHero";
 import { Section, Container } from "@/components/shared/Section";
 import { Reveal } from "@/components/shared/Reveal";
 import { CtaBand } from "@/components/shared/CtaBand";
+import { usePageMeta } from "@/components/router/usePageMeta";
 import { TEAM_LEAD, TEAM_MEMBERS } from "@/data/team";
 import { cx, toFa } from "@/lib/persian";
 
@@ -22,6 +23,11 @@ const HEADER_GRADIENTS = [
 ];
 
 export function TeamPage() {
+  usePageMeta(
+    "تیم ISDS",
+    "اعضای تیم مرکز سیستم‌های اطلاعات و علوم داده شریف؛ مهندسان و پژوهشگران هوش مصنوعی، علوم داده، امنیت و مهندسی نرم‌افزار."
+  );
+
   return (
     <>
       <PageHero

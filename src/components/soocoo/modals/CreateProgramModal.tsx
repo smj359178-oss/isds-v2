@@ -50,6 +50,12 @@ export function CreateProgramModal({
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent
         showCloseButton={false}
+        onKeyDown={(e) => {
+          if ((e.ctrlKey || e.metaKey) && e.key === "Enter") {
+            e.preventDefault();
+            submit();
+          }
+        }}
         className="max-h-[92vh] w-[min(640px,94vw)] max-w-none overflow-y-auto rounded-3xl border-sc-border! bg-sc-surface! text-sc-text! p-0 sm:max-w-[min(640px,94vw)]"
       >
         <div className="flex items-start justify-between p-6 pb-4">
@@ -170,9 +176,6 @@ export function CreateProgramModal({
               id="program-name"
               value={name}
               onChange={(e) => setName(e.target.value)}
-              onKeyDown={(e) => {
-                if ((e.ctrlKey || e.metaKey) && e.key === "Enter") submit();
-              }}
               className="h-11 flex-1 rounded-xl border border-sc-border bg-sc-surface px-3.5 text-[14px] font-semibold text-sc-text outline-none transition-all focus:border-sc-primary/50 focus:shadow-[0_0_0_3px_var(--sc-primary-soft)]"
               placeholder="نام برنامه را بنویسید…"
             />

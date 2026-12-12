@@ -428,15 +428,13 @@ function ProductsSection() {
     <Section tone="white" ariaLabel="محصولات">
       <Container>
         <SectionHeading number={3} kicker="Products" title="محصولات" />
-        <Reveal>
-          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {PRODUCT_CARDS.map((product, i) => (
-              <Reveal key={product.slug} className="h-full" delay={(i % 3) * 0.07}>
-                <ProductCard product={product} />
-              </Reveal>
-            ))}
-          </div>
-        </Reveal>
+        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {PRODUCT_CARDS.map((product, i) => (
+            <Reveal key={product.slug} className="h-full" delay={(i % 3) * 0.07}>
+              <ProductCard product={product} />
+            </Reveal>
+          ))}
+        </div>
       </Container>
     </Section>
   );
@@ -461,22 +459,20 @@ function ServicesSection() {
           description={SLA.lead}
           tone="white"
         />
-        <Reveal>
-          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {MANAGED_SERVICES.map((service, i) => (
-              <Reveal key={service.index} className="h-full" delay={(i % 3) * 0.07}>
-                <div className="surface-card-dark group flex h-full flex-col gap-4 p-6">
-                  <IconTile
-                    icon={SERVICE_ICONS[i] ?? Settings2}
-                    accent={SERVICE_TILES[i] ?? "navy"}
-                  />
-                  <h3 className="type-h3 text-white">{service.title}</h3>
-                  <p className="type-body text-white/70">{service.description}</p>
-                </div>
-              </Reveal>
-            ))}
-          </div>
-        </Reveal>
+        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {MANAGED_SERVICES.map((service, i) => (
+            <Reveal key={service.index} className="h-full" delay={(i % 3) * 0.07}>
+              <div className="surface-card-dark group flex h-full flex-col gap-4 p-6">
+                <IconTile
+                  icon={SERVICE_ICONS[i] ?? Settings2}
+                  accent={SERVICE_TILES[i] ?? "navy"}
+                />
+                <h3 className="type-h3 text-white">{service.title}</h3>
+                <p className="type-body text-white/70">{service.description}</p>
+              </div>
+            </Reveal>
+          ))}
+        </div>
         <Reveal className="mt-10">
           <MoreLink to="/services" tone="dark">مشاهده همه خدمات</MoreLink>
         </Reveal>
@@ -568,24 +564,22 @@ function CoreValuesSection() {
       <div aria-hidden="true" className="absolute inset-0 bg-grid-lines" />
       <Container className="relative">
         <SectionHeading tone="white" kicker="Core Values" title="ارزش‌های بنیادین" />
-        <Reveal>
-          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {CORE_VALUES.map((value, i) => (
-              <Reveal key={value.index} className="h-full" delay={(i % 3) * 0.07}>
-                <SpotlightCard tone="dark" className="gap-3 p-6">
-                  <div className="flex items-center gap-3">
-                    <NumberingRing number={value.index} size="sm" tone="isds" />
-                    <h3 className="type-h3 text-white">{value.title}</h3>
-                  </div>
-                  <p className="type-caption font-latin text-white/50" dir="ltr">
-                    {value.latin}
-                  </p>
-                  <p className="type-body text-white/70">{value.description}</p>
-                </SpotlightCard>
-              </Reveal>
-            ))}
-          </div>
-        </Reveal>
+        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {CORE_VALUES.map((value, i) => (
+            <Reveal key={value.index} className="h-full" delay={(i % 3) * 0.07}>
+              <SpotlightCard tone="dark" className="gap-3 p-6">
+                <div className="flex items-center gap-3">
+                  <NumberingRing number={value.index} size="sm" tone="isds" />
+                  <h3 className="type-h3 text-white">{value.title}</h3>
+                </div>
+                <p className="type-caption font-latin text-white/50" dir="ltr">
+                  {value.latin}
+                </p>
+                <p className="type-body text-white/70">{value.description}</p>
+              </SpotlightCard>
+            </Reveal>
+          ))}
+        </div>
         <Reveal className="mt-12">
           <figure className="max-w-3xl border-s-2 border-isds ps-5">
             <blockquote className="text-lg font-semibold leading-relaxed text-white/90">

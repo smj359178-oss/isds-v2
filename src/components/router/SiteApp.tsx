@@ -26,12 +26,20 @@ function Shell() {
 
   return (
     <div className="flex min-h-screen flex-col">
-      <a
-        href="#main-content"
-        className="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:z-[100] focus:rounded-lg focus:bg-navy focus:px-4 focus:py-2 focus:text-white"
+      <button
+        type="button"
+        onClick={() => {
+          const main = document.getElementById("main-content");
+          if (main) {
+            main.setAttribute("tabindex", "-1");
+            main.focus();
+            main.scrollIntoView({ behavior: "smooth" });
+          }
+        }}
+        className="sr-only focus:not-sr-only focus:fixed focus:start-4 focus:top-2 focus:z-[100] focus:rounded-lg focus:bg-navy focus:px-4 focus:py-2 focus:text-white"
       >
         رفتن به محتوای اصلی
-      </a>
+      </button>
       <ScrollProgress />
       <SiteHeader />
       <main id="main-content" className="flex-1">

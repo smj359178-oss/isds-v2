@@ -31,7 +31,7 @@ export interface ActivityItem {
 export const ACTIVITIES: ActivityItem[] = [
   { title: "دستیار پاسخ‌گویی اسناد", where: "استودیو", when: "۳ ساعت پیش", kind: "studio" },
   { title: "تحلیل داده‌های ترافیک", where: "محیط برنامه‌نویسی", when: "۱۲ دقیقه پیش", kind: "code" },
-  { title: "آبینه‌نامه‌های آموزشی", where: "دانش", when: "دیروز", kind: "knowledge" },
+  { title: "آیین‌نامه‌های آموزشی", where: "دانش", when: "دیروز", kind: "knowledge" },
   { title: "خلاصه‌سازی گزارش‌ها", where: "استودیو", when: "دیروز", kind: "studio" },
   { title: "traffic_1405_q2.csv", where: "درایو من", when: "۷ روز پیش", kind: "drive" },
   { title: "آموزش مدل طبقه‌بندی", where: "محیط برنامه‌نویسی", when: "۳ روز پیش", kind: "code" },
@@ -155,7 +155,7 @@ export interface KnowledgeBase {
 }
 
 export const KNOWLEDGE_BASES: KnowledgeBase[] = [
-  { id: "train-docs", title: "آبینه‌نامه‌های آموزشی", docs: "۸۶ سند", words: "۴۲۰ هزار کلمه", formats: ["PDF", "DOCX", "TXT"], extra: 12, status: "آماده", statusTone: "green", tags: 3 },
+  { id: "train-docs", title: "آیین‌نامه‌های آموزشی", docs: "۸۶ سند", words: "۴۲۰ هزار کلمه", formats: ["PDF", "DOCX", "TXT"], extra: 12, status: "آماده", statusTone: "green", tags: 3 },
   { id: "tech-docs", title: "مستندات فنی سکو", docs: "۵۴ سند", words: "۲۰ هزار کلمه", formats: ["PDF", "DOCX", "TXT"], extra: 16, status: "آماده", statusTone: "green", tags: 2 },
   { id: "contracts", title: "قراردادها و فرم‌ها", docs: "۳۸ سند", words: "۱۶۶ هزار کلمه", formats: ["PDF", "DOCX", "TXT"], extra: 26, status: "نمایه‌سازی", statusTone: "amber", progress: 96, tags: 1 },
   { id: "research", title: "گزارش‌های پژوهشی", docs: "۵۴ سند", words: "۲۵۰ هزار کلمه", formats: ["PDF", "DOCX", "TXT"], extra: 40, status: "بدون اتصال", statusTone: "slate", tags: 0 },

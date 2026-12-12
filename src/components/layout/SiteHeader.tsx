@@ -36,6 +36,12 @@ function DesktopMegaMenu({ item, active }: { item: NavItem; active: boolean }) {
       className="relative"
       onMouseEnter={() => setOpen(true)}
       onMouseLeave={() => setOpen(false)}
+      onFocus={() => setOpen(true)}
+      onBlur={(e) => {
+        if (!e.currentTarget.contains(e.relatedTarget as Node | null)) {
+          setOpen(false);
+        }
+      }}
       onKeyDown={(e) => {
         if (e.key === "Escape") setOpen(false);
       }}
@@ -166,7 +172,9 @@ function DesktopMegaMenu({ item, active }: { item: NavItem; active: boolean }) {
 
 export function SiteHeader() {
   const { pathname } = useLocation();
-  const [mobileOpen, setMobileOpen] = useState(false);
+  /* ذخیره مسیر هنگام باز شدن تا با تغییر مسیر، منو خودکار بسته شود */
+  const [openPath, setOpenPath] = useState<string | null>(null);
+  const mobileOpen = openPath === pathname;
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
@@ -187,17 +195,17 @@ export function SiteHeader() {
   /* بستن منو با ESC */
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setMobileOpen(false);
+      if (e.key === "Escape") setOpenPath(null);
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
   }, []);
 
-  const closeMobile = () => setMobileOpen(false);
+  const closeMobile = () => setOpenPath(null);
 
   return (
     <>
-      <div className="sticky top-0 z-50 w-full">
+      <header className="sticky top-0 z-50 w-full">
       {/* هدر شیشه‌ای اصلی */}
       <div
         className={cx(
@@ -255,7 +263,7 @@ export function SiteHeader() {
               className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-border bg-white/70 text-navy transition-colors hover:border-isds hover:text-isds lg:hidden"
               aria-label={mobileOpen ? "بستن منو" : "باز کردن منو"}
               aria-expanded={mobileOpen}
-              onClick={() => setMobileOpen((v) => !v)}
+              onClick={() => setOpenPath((prev) => (prev === pathname ? null : pathname))}
             >
               <AnimatePresence mode="wait" initial={false}>
                 <motion.span
@@ -287,7 +295,7 @@ export function SiteHeader() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}
             transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
-            className="fixed inset-x-0 bottom-0 top-20 z-40 flex flex-col overflow-hidden bg-paper lg:hidden"
+            className="fixed inset-x-0 bottom-0 top-20 z-50 flex flex-col overflow-hidden bg-paper lg:hidden"
           >
             <nav
               aria-label="ناوبری موبایل"
@@ -355,7 +363,7 @@ export function SiteHeader() {
           </motion.div>
         ) : null}
       </AnimatePresence>
-      </div>
+      </header>
     </>
   );
 }

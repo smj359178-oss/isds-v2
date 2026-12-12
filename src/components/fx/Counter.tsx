@@ -42,10 +42,12 @@ export function Counter({
     return () => controls.stop();
   }, [inView, value, duration, reduce]);
 
+  const shown = reduce ? value : display;
+
   return (
     <span ref={ref} className={className} data-testid={testId}>
       {prefix}
-      {toFa(display)}
+      {toFa(shown)}
       {suffix ? <span aria-hidden="true">{suffix}</span> : null}
     </span>
   );

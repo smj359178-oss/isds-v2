@@ -32,14 +32,24 @@ import { useSoocoo } from "../context";
 export function AccountPage() {
   const { theme, toggleTheme } = useSoocoo();
   const [name, setName] = useState(CURRENT_USER.name);
+  const [savedName, setSavedName] = useState(CURRENT_USER.name);
   const [notify, setNotify] = useState(true);
-  const [themeChoice, setThemeChoice] = useState<"روشن" | "تیره" | "سیستم">(
-    theme === "dark" ? "تیره" : "روشن",
-  );
+  const [useSystemTheme, setUseSystemTheme] = useState(false);
+
+  const themeChoice: "روشن" | "تیره" | "سیستم" = useSystemTheme
+    ? "سیستم"
+    : theme === "dark"
+      ? "تیره"
+      : "روشن";
 
   const pickTheme = (choice: "روشن" | "تیره" | "سیستم") => {
-    setThemeChoice(choice);
-    if ((choice === "تیره") !== (theme === "dark")) toggleTheme();
+    setUseSystemTheme(choice === "سیستم");
+    const wantsDark =
+      choice === "تیره" ||
+      (choice === "سیستم" &&
+        typeof window !== "undefined" &&
+        window.matchMedia("(prefers-color-scheme: dark)").matches);
+    if (wantsDark !== (theme === "dark")) toggleTheme();
   };
 
   return (
@@ -68,7 +78,7 @@ export function AccountPage() {
             {CURRENT_USER.initial}
           </span>
           <div className="min-w-0 flex-1">
-            <h2 className="text-[22px] font-black text-white">{CURRENT_USER.name}</h2>
+            <h2 className="text-[22px] font-black text-white">{savedName}</h2>
             <p className="font-latin mt-1 text-[13px] text-white/75" dir="ltr">
               {CURRENT_USER.email}
             </p>
@@ -105,7 +115,15 @@ export function AccountPage() {
             />
             <ScButton
               variant="primary"
-              onClick={() => toast({ title: "ذخیره شد", description: "نام نمایشی به‌روزرسانی شد." })}
+              onClick={() => {
+                const trimmed = name.trim();
+                if (!trimmed) {
+                  toast({ title: "نام خالی است", description: "لطفاً نام نمایشی معتبر وارد کنید." });
+                  return;
+                }
+                setSavedName(trimmed);
+                toast({ title: "ذخیره شد", description: "نام نمایشی به‌روزرسانی شد." });
+              }}
             >
               ویرایش
             </ScButton>

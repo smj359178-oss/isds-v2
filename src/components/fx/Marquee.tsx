@@ -31,8 +31,8 @@ export function Marquee({
       aria-label={ariaLabel}
     >
       {/* لبه‌های محو */}
-      <div className="pointer-events-none absolute inset-y-0 start-0 z-10 w-16 bg-gradient-to-l from-transparent to-[color:var(--marquee-fade,#081f4e)] sm:w-28" />
-      <div className="pointer-events-none absolute inset-y-0 end-0 z-10 w-16 bg-gradient-to-r from-transparent to-[color:var(--marquee-fade,#081f4e)] sm:w-28" />
+      <div className="pointer-events-none absolute inset-y-0 start-0 z-10 w-16 bg-gradient-to-r from-transparent to-[color:var(--marquee-fade,#081f4e)] sm:w-28" />
+      <div className="pointer-events-none absolute inset-y-0 end-0 z-10 w-16 bg-gradient-to-l from-transparent to-[color:var(--marquee-fade,#081f4e)] sm:w-28" />
 
       <div
         className={cx(

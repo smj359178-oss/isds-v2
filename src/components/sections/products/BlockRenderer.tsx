@@ -136,31 +136,33 @@ function StepsBlock({ items }: { items: FeatureItem[] }) {
    ------------------------------------------------------------------------- */
 function ChainBlock({ items }: { items: string[] }) {
   return (
-    <ol className="relative flex max-w-3xl flex-col">
+    <div className="relative max-w-3xl">
       {/* خط اتصال یکپارچه سمت راست — پشت حلقه‌ها */}
       <span
         aria-hidden="true"
-        className="absolute bottom-3 right-[1.0625rem] top-3 w-0 border-s-2 border-dashed border-navy-100"
+        className="absolute bottom-3 start-[1.0625rem] top-3 w-0 border-s-2 border-dashed border-navy-100"
       />
-      {items.map((item, i) => {
-        const colonIndex = item.indexOf(":");
-        const head = colonIndex > 0 ? item.slice(0, colonIndex + 1) : item;
-        const rest = colonIndex > 0 ? item.slice(colonIndex + 1).trim() : null;
-        return (
-          <li key={i} className="relative flex gap-5 pb-8 last:pb-0">
-            <span className="relative flex flex-col items-center">
-              <NumberingRing number={i + 1} size="sm" tone="isds" />
-            </span>
-            <Reveal className="flex-1 pt-1.5" delay={i * 0.04}>
-              <p className="type-body text-slate">
-                <strong className="font-bold text-navy">{head}</strong>
-                {rest ? ` ${rest}` : null}
-              </p>
-            </Reveal>
-          </li>
-        );
-      })}
-    </ol>
+      <ol className="relative flex flex-col">
+        {items.map((item, i) => {
+          const colonIndex = item.indexOf(":");
+          const head = colonIndex > 0 ? item.slice(0, colonIndex + 1) : item;
+          const rest = colonIndex > 0 ? item.slice(colonIndex + 1).trim() : null;
+          return (
+            <li key={i} className="relative flex gap-5 pb-8 last:pb-0">
+              <span className="relative flex flex-col items-center">
+                <NumberingRing number={i + 1} size="sm" tone="isds" />
+              </span>
+              <Reveal className="flex-1 pt-1.5" delay={i * 0.04}>
+                <p className="type-body text-slate">
+                  <strong className="font-bold text-navy">{head}</strong>
+                  {rest ? ` ${rest}` : null}
+                </p>
+              </Reveal>
+            </li>
+          );
+        })}
+      </ol>
+    </div>
   );
 }
 

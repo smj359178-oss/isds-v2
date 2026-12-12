@@ -223,7 +223,7 @@ export function Kicker({
     <p
       className={cx(
         "type-caption font-latin inline-flex items-center gap-2 font-semibold uppercase tracking-[0.14em]",
-        tone === "white" ? "text-isds" : "text-isds"
+        tone === "white" ? "text-[#a9baff]" : "text-isds"
       )}
     >
       <span

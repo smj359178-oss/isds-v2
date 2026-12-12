@@ -273,15 +273,18 @@ function TabButton({
 }) {
   return (
     <button
-      onClick={onClick}
+      type="button"
+      disabled={locked}
+      onClick={locked ? undefined : onClick}
       aria-pressed={active}
+      aria-disabled={locked || undefined}
       className={cx(
-        "flex h-10 w-auto cursor-pointer items-center gap-2 rounded-xl px-3 text-[13px] font-semibold transition-all duration-200 md:h-10 md:w-full",
+        "flex h-10 w-auto items-center gap-2 rounded-xl px-3 text-[13px] font-semibold transition-all duration-200 md:h-10 md:w-full",
         active
-          ? "bg-gradient-to-l from-[#2f4de0] to-[#4263fc] text-white shadow-[0_8px_18px_-8px_rgba(66,99,252,0.6)]"
+          ? "cursor-pointer bg-gradient-to-l from-[#2f4de0] to-[#4263fc] text-white shadow-[0_8px_18px_-8px_rgba(66,99,252,0.6)]"
           : locked
-            ? "cursor-not-allowed text-sc-text-3"
-            : "text-sc-text-2 hover:bg-sc-surface hover:text-sc-text",
+            ? "cursor-not-allowed text-sc-text-3 opacity-75"
+            : "cursor-pointer text-sc-text-2 hover:bg-sc-surface hover:text-sc-text",
       )}
     >
       {locked ? (

@@ -84,7 +84,7 @@ export function PageHero({
   lead,
   children,
 }: PageHeroProps) {
-  const ref = useRef<HTMLDivElement | null>(null);
+  const ref = useRef<HTMLElement | null>(null);
   const reduce = useReducedMotion();
   const { scrollYProgress } = useScroll({
     target: ref,

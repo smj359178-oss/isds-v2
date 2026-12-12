@@ -365,7 +365,7 @@ export function DrivePage() {
                     {u.name}
                   </span>
                   <span className="text-[11px] font-black" style={{ color: u.color }}>
-                    {u.percent}٪
+                    {toFa(u.percent)}٪
                   </span>
                 </div>
                 <div className="sc-progress h-1.5">

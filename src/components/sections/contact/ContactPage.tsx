@@ -381,7 +381,7 @@ export function ContactPage() {
             </Reveal>
 
             <Reveal delay={0.2}>
-              <ContactInfoCard icon={Globe} label="محصولات و ره‌حل‌ها">
+              <ContactInfoCard icon={Globe} label="محصولات و راه‌حل‌ها">
                 <a
                   href={SITE.contact.productsUrl}
                   target="_blank"

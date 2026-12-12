@@ -1,5 +1,6 @@
 "use client";
 
+import { useState } from "react";
 import { Link } from "react-router-dom";
 import {
   ChevronsUpDown,
@@ -20,6 +21,7 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { Sheet, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
+import { toast } from "@/hooks/use-toast";
 import { cx } from "@/lib/persian";
 import { CURRENT_USER, NAV_MAIN } from "./data";
 import { ICONS } from "./primitives";
@@ -209,17 +211,36 @@ function UserMenu() {
         >
           <UserRound className="h-4 w-4" aria-hidden="true" /> حساب کاربری
         </DropdownMenuItem>
-        <DropdownMenuItem className="cursor-pointer items-center gap-2.5 rounded-xl px-3 py-2.5 text-[13.5px] font-semibold text-sc-text-2 focus:bg-sc-primary-soft focus:text-sc-text">
+        <DropdownMenuItem
+          onClick={openMembers}
+          className="cursor-pointer items-center gap-2.5 rounded-xl px-3 py-2.5 text-[13.5px] font-semibold text-sc-text-2 focus:bg-sc-primary-soft focus:text-sc-text"
+        >
           <Settings className="h-4 w-4" aria-hidden="true" /> تنظیمات
           <kbd className="mr-auto rounded-md border border-sc-border bg-sc-surface-2 px-1.5 py-0.5 font-latin text-[10px] text-sc-text-3">
             Ctrl ,
           </kbd>
         </DropdownMenuItem>
-        <DropdownMenuItem className="cursor-pointer items-center gap-2.5 rounded-xl px-3 py-2.5 text-[13.5px] font-semibold text-sc-text-2 focus:bg-sc-primary-soft focus:text-sc-text">
+        <DropdownMenuItem
+          onClick={() =>
+            toast({
+              title: "سکوی یکپارچه هوش مصنوعی سازمانی",
+              description: "نسخه نمایشی ISDS — مرکز سیستم‌های اطلاعات و علوم داده شریف",
+            })
+          }
+          className="cursor-pointer items-center gap-2.5 rounded-xl px-3 py-2.5 text-[13.5px] font-semibold text-sc-text-2 focus:bg-sc-primary-soft focus:text-sc-text"
+        >
           <PanelRight className="h-4 w-4" aria-hidden="true" /> درباره سکو
         </DropdownMenuItem>
         <DropdownMenuSeparator className="bg-sc-border" />
-        <DropdownMenuItem className="cursor-pointer items-center gap-2.5 rounded-xl px-3 py-2.5 text-[13.5px] font-bold text-sc-rose focus:bg-sc-rose/10 focus:text-sc-rose">
+        <DropdownMenuItem
+          onClick={() =>
+            toast({
+              title: "خروج از حساب",
+              description: "این محیط نمایشی است؛ برای بازگشت به سایت از گزینه پایین استفاده کنید.",
+            })
+          }
+          className="cursor-pointer items-center gap-2.5 rounded-xl px-3 py-2.5 text-[13.5px] font-bold text-sc-rose focus:bg-sc-rose/10 focus:text-sc-rose"
+        >
           <LogOut className="h-4 w-4" aria-hidden="true" /> خروج از حساب
         </DropdownMenuItem>
         <DropdownMenuSeparator className="bg-sc-border" />
@@ -252,8 +273,10 @@ export function Sidebar() {
 
 /** کشوی موبایل — همان محتوای ریل در Sheet؛ ماشه در نوار بالا جا می‌گیرد */
 export function MobileNav() {
+  const [open, setOpen] = useState(false);
+
   return (
-    <Sheet>
+    <Sheet open={open} onOpenChange={setOpen}>
       <SheetTrigger
         className="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-xl border border-sc-border bg-sc-surface text-sc-text-2 transition-colors hover:text-sc-text lg:hidden"
         aria-label="باز کردن منو"
@@ -265,7 +288,7 @@ export function MobileNav() {
         className="w-[282px] gap-0 border-0 bg-sc-ink p-0 [&>button]:left-4 [&>button]:right-auto [&>button]:text-white"
       >
         <SheetTitle className="sr-only">منوی سکو</SheetTitle>
-        <RailContent onNavigate={undefined} />
+        <RailContent onNavigate={() => setOpen(false)} />
       </SheetContent>
     </Sheet>
   );
