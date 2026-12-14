@@ -126,6 +126,25 @@ export async function POST(request: Request) {
 
     const { name, email, phone, subject, message } = parsed.data;
 
+    /* در صورت تنظیم BACKEND_API_URL، درخواست به سرویس NestJS/PostgreSQL هدایت می‌شود */
+    const backendUrl = process.env.BACKEND_API_URL?.replace(/\/+$/, "");
+    if (backendUrl) {
+      const upstream = await fetch(`${backendUrl}/api/contact`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ name, email, phone, subject, message }),
+        signal: AbortSignal.timeout(8000),
+      });
+      const upstreamData = await upstream.json().catch(() => null);
+      return NextResponse.json(
+        upstreamData ?? {
+          ok: upstream.ok,
+          error: upstream.ok ? undefined : "خطا در ارتباط با سرویس بک‌اند.",
+        },
+        { status: upstream.status }
+      );
+    }
+
     await ensureSchema();
     await db.contactMessage.create({
       data: {
