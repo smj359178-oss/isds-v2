@@ -70,17 +70,25 @@ export function verifyAdminSession(token: string | undefined): AdminSessionPaylo
   }
 }
 
-export function verifyServerCredentials(email: string, password: string): boolean {
-  const expectedEmail = (
-    process.env.ADMIN_EMAIL || "marketing@isds-sharif.ir"
-  )
-    .trim()
-    .toLowerCase();
-  const expectedPassword = process.env.ADMIN_PASSWORD || "ISDS@1405";
+function normalizeCredential(value: string): string {
+  return value
+    .replace(/[\u200e\u200f\u202a-\u202e\u2066-\u2069]/g, "")
+    .replace(/[۰-۹]/g, (d) => String(d.charCodeAt(0) - 0x06f0))
+    .replace(/[٠-٩]/g, (d) => String(d.charCodeAt(0) - 0x0660))
+    .trim();
+}
 
-  const emailBuf = Buffer.from(email.trim().toLowerCase());
+export function verifyServerCredentials(email: string, password: string): boolean {
+  const expectedEmail = normalizeCredential(
+    process.env.ADMIN_EMAIL || "marketing@isds-sharif.ir"
+  ).toLowerCase();
+  const expectedPassword = normalizeCredential(
+    process.env.ADMIN_PASSWORD || "ISDS@1405"
+  );
+
+  const emailBuf = Buffer.from(normalizeCredential(email).toLowerCase());
   const expEmailBuf = Buffer.from(expectedEmail);
-  const passBuf = Buffer.from(password);
+  const passBuf = Buffer.from(normalizeCredential(password));
   const expPassBuf = Buffer.from(expectedPassword);
 
   const emailOk =
