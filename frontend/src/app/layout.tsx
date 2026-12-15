@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import "./globals.css";
 import { Toaster } from "@/components/ui/toaster";
+import { SiteShell } from "@/components/layout/SiteShell";
 
 /* ---------------------------------------------------------------------------
    فونت وزیرمتن به‌صورت کامل روی سرور میزبانی می‌شود (بدون هیچ درخواست خارجی).
@@ -147,7 +148,7 @@ export default function RootLayout({
             __html: JSON.stringify(organizationJsonLd),
           }}
         />
-        {children}
+        <SiteShell>{children}</SiteShell>
         <Toaster />
       </body>
     </html>

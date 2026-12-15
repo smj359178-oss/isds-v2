@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Link } from "react-router-dom";
+import Link from "next/link";
 import {
   ChevronsUpDown,
   LogOut,
@@ -248,7 +248,7 @@ function UserMenu() {
           asChild
           className="cursor-pointer items-center gap-2.5 rounded-xl px-3 py-2 text-[12px] font-semibold text-sc-text-3 focus:text-sc-text"
         >
-          <Link to="/">بازگشت به سایت مرکز</Link>
+          <Link href="/">بازگشت به سایت مرکز</Link>
         </DropdownMenuItem>
       </DropdownMenuContent>
     </DropdownMenu>

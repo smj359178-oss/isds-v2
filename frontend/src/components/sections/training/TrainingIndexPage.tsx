@@ -1,6 +1,6 @@
 "use client";
 
-import { Link } from "react-router-dom";
+import Link from "next/link";
 import type { LucideIcon } from "lucide-react";
 import {
   ArrowLeft,
@@ -59,7 +59,7 @@ function CourseShowcaseCard({ course }: { course: Course }) {
   const Icon = COURSE_ICONS[course.id];
   return (
     <Link
-      to={`/training/${course.id}`}
+      href={`/training/${course.id}`}
       className="surface-card group flex flex-col overflow-hidden transition-all duration-300 hover:-translate-y-1.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-isds"
     >
       {/* سربرگ گرادیانی */}
@@ -210,7 +210,7 @@ export function TrainingIndexPage() {
                       ))}
                     </ul>
                     <Link
-                      to="/contact"
+                      href="/contact"
                       className="mt-auto inline-flex min-h-11 items-center gap-2 pt-4 font-bold text-isds"
                     >
                       درخواست اطلاعات

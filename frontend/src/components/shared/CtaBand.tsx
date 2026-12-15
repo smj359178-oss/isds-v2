@@ -1,6 +1,6 @@
 "use client";
 
-import { Link } from "react-router-dom";
+import Link from "next/link";
 import { ArrowLeft, MessagesSquare } from "lucide-react";
 import { cx } from "@/lib/persian";
 import { Magnetic } from "@/components/fx/SpotlightCard";
@@ -47,7 +47,7 @@ export function CtaBand({
           <div className="flex flex-wrap items-center justify-center gap-4">
             <Magnetic>
               <Link
-                to={primaryHref}
+                href={primaryHref}
                 className="inline-flex h-11 min-w-44 items-center justify-center gap-2 rounded-xl bg-white px-6 font-bold text-navy transition-colors hover:bg-white/90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
               >
                 <MessagesSquare className="h-4.5 w-4.5" aria-hidden="true" />
@@ -56,7 +56,7 @@ export function CtaBand({
             </Magnetic>
             <Magnetic>
               <Link
-                to={secondaryHref}
+                href={secondaryHref}
                 className="inline-flex h-11 min-w-44 items-center justify-center gap-2 rounded-xl border border-white/30 px-6 font-semibold text-white transition-colors hover:border-white hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
               >
                 {secondaryLabel}

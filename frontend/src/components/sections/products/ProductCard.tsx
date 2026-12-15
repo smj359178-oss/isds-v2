@@ -1,6 +1,6 @@
 "use client";
 
-import { Link } from "react-router-dom";
+import Link from "next/link";
 import { ArrowLeft, BarChart3, Bot, Briefcase, Layers, Network } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import type { Product } from "@/data/products";
@@ -61,7 +61,7 @@ export function ProductCard({
   const Icon = PRODUCT_ICONS[product.icon] ?? Layers;
   return (
     <Link
-      to={`/products/${product.slug}`}
+      href={`/products/${product.slug}`}
       aria-label={`جزئیات محصول ${product.name}`}
       className={cx(
         "surface-card group relative flex h-full flex-col overflow-hidden transition-all duration-300 hover:-translate-y-1.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-isds",

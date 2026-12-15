@@ -1,27 +1,24 @@
 "use client";
 
-import { HashRouter, useLocation } from "react-router-dom";
-import { AppRouter } from "@/components/router/AppRouter";
+import type { ReactNode } from "react";
+import { usePathname } from "next/navigation";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { MobileTabBar } from "@/components/layout/MobileTabBar";
 import { ScrollProgress } from "@/components/fx/ScrollProgress";
 import { BackToTop } from "@/components/fx/BackToTop";
-import { SoocooApp } from "@/components/soocoo/SoocooApp";
 
 /* ===========================================================================
-   بدنه برنامه — روتر Hash + کروم سایت:
-   مسیر /soocoo → داشبورد سکو (ریل تیره مستقل، بدون کروم سایت)؛
-   بقیه مسیرها → هدر چسبنده، فوتر چسبیده، نوار پایین موبایل و افکت‌های اسکرول.
-   فقط در مرورگر اجرا می‌شود (بارگذاری پویا با ssr:false در page.tsx)
+   پوسته اصلی سایت — SiteShell
+   مسیرهای مستقل (/soocoo و /admin) بدون هدر/فوتر عمومی رندر می‌شوند؛
+   سایر صفحات با هدر چسبنده، فوتر، نوار پایین موبایل و نوار پیشرفت اسکرول.
    =========================================================================== */
 
-function Shell() {
-  const location = useLocation();
+export function SiteShell({ children }: { children: ReactNode }) {
+  const pathname = usePathname() || "/";
 
-  /* داشبورد سکو — بدنه مستقل بدون هدر/فوتر سایت */
-  if (location.pathname.startsWith("/soocoo")) {
-    return <SoocooApp />;
+  if (pathname.startsWith("/soocoo") || pathname.startsWith("/admin")) {
+    return <>{children}</>;
   }
 
   return (
@@ -43,7 +40,7 @@ function Shell() {
       <ScrollProgress />
       <SiteHeader />
       <main id="main-content" className="flex-1">
-        <AppRouter />
+        {children}
       </main>
       <SiteFooter />
       {/* فضای نوار پایین موبایل تا فوتر زیر آن نرود */}
@@ -51,13 +48,5 @@ function Shell() {
       <MobileTabBar />
       <BackToTop />
     </div>
-  );
-}
-
-export default function SiteApp() {
-  return (
-    <HashRouter>
-      <Shell />
-    </HashRouter>
   );
 }

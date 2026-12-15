@@ -1,6 +1,7 @@
 "use client";
 
-import { Link, useParams } from "react-router-dom";
+import Link from "next/link";
+import { useParams } from "next/navigation";
 import { ArrowLeft, BookOpen, Layers } from "lucide-react";
 import { PRODUCTS, getProduct } from "@/data/products";
 import { usePageMeta } from "@/components/router/usePageMeta";
@@ -19,8 +20,9 @@ import { ACCENT_ICON_SOFT, PRODUCT_ICONS } from "./ProductCard";
    =========================================================================== */
 
 export function ProductDetailPage() {
-  const { slug } = useParams();
-  const product = getProduct(slug ?? "");
+  const params = useParams<{ slug?: string }>();
+  const slug = typeof params?.slug === "string" ? params.slug : "";
+  const product = getProduct(slug);
 
   /* هوک متادیتا پیش از هر early return صدا زده می‌شود (قانون هوک‌ها) */
   usePageMeta(product ? product.name : "صفحه یافت نشد", product?.summary);
@@ -54,7 +56,7 @@ export function ProductDetailPage() {
           {/* ورود به داشبورد سکو — فقط برای محصول اصلی سکو */}
           {product.slug === "ai-platform" ? (
             <Link
-              to="/soocoo"
+              href="/soocoo"
               className="group inline-flex items-center gap-2 rounded-xl bg-white px-5 py-2.5 text-sm font-bold text-navy shadow-[0_10px_30px_-10px_rgba(0,0,0,0.45)] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_16px_36px_-10px_rgba(0,0,0,0.55)]"
             >
               ورود به سکو
@@ -138,7 +140,7 @@ export function ProductDetailPage() {
                 return (
                   <Link
                     key={item.slug}
-                    to={`/products/${item.slug}`}
+                    href={`/products/${item.slug}`}
                     className="surface-card group flex min-h-16 items-center gap-4 p-4 transition-transform duration-300 hover:-translate-y-1 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-isds"
                   >
                     <span

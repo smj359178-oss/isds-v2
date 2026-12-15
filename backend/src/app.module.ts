@@ -4,6 +4,8 @@ import { ThrottlerGuard, ThrottlerModule } from "@nestjs/throttler";
 import { PrismaModule } from "./prisma/prisma.module";
 import { HealthModule } from "./modules/health/health.module";
 import { ContactModule } from "./modules/contact/contact.module";
+import { AuthModule } from "./modules/auth/auth.module";
+import { CmsModule } from "./modules/cms/cms.module";
 
 @Module({
   imports: [
@@ -14,8 +16,10 @@ import { ContactModule } from "./modules/contact/contact.module";
       },
     ]),
     PrismaModule,
+    AuthModule,
     HealthModule,
     ContactModule,
+    CmsModule,
   ],
   providers: [
     {

@@ -8,7 +8,7 @@
    ارزش‌های بنیادین، مخاطبان و نوار دعوت
    =========================================================================== */
 
-import { Link } from "react-router-dom";
+import Link from "next/link";
 import type { ReactNode } from "react";
 import type { LucideIcon } from "lucide-react";
 import {
@@ -133,7 +133,7 @@ const BTN_SECONDARY =
 function MoreLink({ to, children, tone = "light" }: { to: string; children: ReactNode; tone?: "light" | "dark" }) {
   return (
     <Link
-      to={to}
+      href={to}
       className={cx(
         "group inline-flex h-11 items-center gap-2 rounded-xl px-2 font-semibold transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-isds",
         tone === "dark" ? "text-[#9db1ff] hover:text-white" : "text-isds hover:text-navy"
@@ -173,7 +173,7 @@ function CommandPanel() {
 
           {/* باکس فرمان — ورودی واقعی و قابل کلیک */}
           <Link
-            to="/contact"
+            href="/contact"
             className="group mt-5 block rounded-2xl border border-border bg-white p-4 shadow-soft transition-all hover:border-isds/40 hover:shadow-enterprise"
           >
             <div className="flex items-center justify-between gap-3">
@@ -194,7 +194,7 @@ function CommandPanel() {
               {COMMAND_CHIPS.map(({ icon: Icon, label, href }) => (
                 <Link
                   key={label}
-                  to={href}
+                  href={href}
                   className="chip inline-flex h-9 items-center gap-2 px-3.5"
                 >
                   <Icon className="h-3.5 w-3.5 text-isds" aria-hidden="true" />
@@ -255,13 +255,13 @@ function HomeHero() {
 
               <div className="mt-8 flex flex-wrap gap-4">
                 <Magnetic>
-                  <Link to="/products" className={BTN_PRIMARY}>
+                  <Link href="/products" className={BTN_PRIMARY}>
                     مشاهده محصولات
                     <ArrowLeft className="h-4.5 w-4.5" aria-hidden="true" />
                   </Link>
                 </Magnetic>
                 <Magnetic>
-                  <Link to="/training" className={BTN_SECONDARY}>
+                  <Link href="/training" className={BTN_SECONDARY}>
                     <GraduationCap className="h-4.5 w-4.5" aria-hidden="true" />
                     دوره‌های آموزشی
                   </Link>
@@ -490,7 +490,7 @@ function CourseCard({ course, i }: { course: Course; i: number }) {
   return (
     <Reveal className="h-full" delay={i * 0.08}>
       <Link
-        to={`/training/${course.id}`}
+        href={`/training/${course.id}`}
         aria-label={`جزئیات دوره ${course.name}`}
         className="surface-card group relative flex h-full flex-col gap-4 overflow-hidden p-6 transition-transform duration-300 hover:-translate-y-1.5"
       >

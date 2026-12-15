@@ -1,6 +1,6 @@
 "use client";
 
-import { Link } from "react-router-dom";
+import Link from "next/link";
 import { Clock, Linkedin, Mail, MapPin, Phone } from "lucide-react";
 import { LogoLink } from "@/components/brand/Logo";
 import { Container } from "@/components/shared/Section";
@@ -30,7 +30,7 @@ function FooterColTitle({ children }: { children: React.ReactNode }) {
 function FooterLink({ to, children }: { to: string; children: React.ReactNode }) {
   return (
     <Link
-      to={to}
+      href={to}
       className="group inline-flex items-center gap-1.5 text-[0.8rem] text-white/65 transition-colors hover:text-white"
     >
       <span
@@ -116,7 +116,7 @@ export function SiteFooter() {
               {COURSES.map((course) => (
                 <li key={course.id}>
                   <Link
-                    to={`/training/${course.id}`}
+                    href={`/training/${course.id}`}
                     className="group flex items-center justify-between gap-2 text-[0.8rem] text-white/65 transition-colors hover:text-white"
                   >
                     <span className="truncate">{course.name}</span>

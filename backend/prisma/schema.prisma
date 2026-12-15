@@ -14,6 +14,36 @@ enum ContactStatus {
   ARCHIVED
 }
 
+enum PublishStatus {
+  DRAFT
+  PUBLISHED
+}
+
+enum MediaType {
+  IMAGE
+  VIDEO
+  DOCUMENT
+}
+
+enum AdminRole {
+  SUPER_ADMIN
+  MARKETING
+  EDITOR
+}
+
+model AdminUser {
+  id           String    @id @default(cuid())
+  email        String    @unique @db.VarChar(254)
+  name         String    @db.VarChar(120)
+  passwordHash String    @db.VarChar(255)
+  role         AdminRole @default(MARKETING)
+  active       Boolean   @default(true)
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+
+  @@index([active, role])
+}
+
 model ContactMessage {
   id        String        @id @default(cuid())
   name      String        @db.VarChar(120)
@@ -27,4 +57,84 @@ model ContactMessage {
 
   @@index([status, createdAt(sort: Desc)])
   @@index([email])
+}
+
+model Article {
+  id             String        @id @default(cuid())
+  title          String        @db.VarChar(220)
+  slug           String        @unique @db.VarChar(160)
+  category       String        @db.VarChar(60)
+  excerpt        String        @db.Text
+  content        String        @db.Text
+  coverImage     String?       @db.VarChar(500)
+  videoUrl       String?       @db.VarChar(500)
+  tags           String[]      @default([])
+  author         String        @db.VarChar(120)
+  readTime       String        @db.VarChar(40)
+  status         PublishStatus @default(DRAFT)
+  seoTitle       String?       @db.VarChar(160)
+  seoDescription String?       @db.VarChar(320)
+  publishedAt    DateTime?
+  createdAt      DateTime      @default(now())
+  updatedAt      DateTime      @updatedAt
+
+  @@index([status, createdAt(sort: Desc)])
+  @@index([category])
+}
+
+model MediaAsset {
+  id        String    @id @default(cuid())
+  title     String    @db.VarChar(200)
+  type      MediaType @default(IMAGE)
+  url       String    @db.VarChar(1000)
+  alt       String    @default("") @db.VarChar(300)
+  sizeBytes Int       @default(0)
+  folder    String    @default("عمومی") @db.VarChar(60)
+  createdAt DateTime  @default(now())
+
+  @@index([type, createdAt(sort: Desc)])
+  @@index([folder])
+}
+
+model CourseItem {
+  id          String        @id @default(cuid())
+  slug        String        @unique @db.VarChar(120)
+  name        String        @db.VarChar(200)
+  latin       String?       @db.VarChar(200)
+  duration    String        @db.VarChar(60)
+  audience    String        @db.VarChar(250)
+  format      String        @db.VarChar(160)
+  startDate   String?       @db.VarChar(100)
+  tuition     String?       @db.VarChar(120)
+  certificate String        @db.VarChar(200)
+  poster      String?       @db.VarChar(500)
+  downloadUrl String?       @db.VarChar(500)
+  lead        String        @db.Text
+  status      PublishStatus @default(PUBLISHED)
+  createdAt   DateTime      @default(now())
+  updatedAt   DateTime      @updatedAt
+
+  @@index([status])
+}
+
+model TeamMember {
+  id        String   @id @default(cuid())
+  name      String   @db.VarChar(120)
+  role      String   @db.VarChar(140)
+  field     String?  @db.VarChar(180)
+  image     String?  @db.VarChar(500)
+  tags      String[] @default([])
+  linkedin  String?  @db.VarChar(300)
+  visible   Boolean  @default(true)
+  sortOrder Int      @default(0)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([visible, sortOrder])
+}
+
+model SiteSetting {
+  key       String   @id @db.VarChar(80)
+  value     String   @db.Text
+  updatedAt DateTime @updatedAt
 }

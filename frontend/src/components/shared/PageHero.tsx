@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef } from "react";
-import { Link } from "react-router-dom";
+import Link from "next/link";
 import { ChevronLeft } from "lucide-react";
 import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import type { ReactNode } from "react";
@@ -37,7 +37,7 @@ export function Breadcrumb({
             <li key={i} className="flex items-center gap-1.5">
               {item.href && !isLast ? (
                 <Link
-                  to={item.href}
+                  href={item.href}
                   className={cx(
                     "transition-colors hover:underline",
                     isWhite ? "text-white/70 hover:text-white" : "text-slate hover:text-navy"

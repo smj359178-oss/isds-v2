@@ -2,7 +2,7 @@
 
 import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import type { ReactNode } from "react";
-import { useLocation } from "react-router-dom";
+import { usePathname } from "next/navigation";
 
 /* ===========================================================================
    انتقال صفحه — Page Transition
@@ -11,7 +11,7 @@ import { useLocation } from "react-router-dom";
    =========================================================================== */
 
 export function PageTransition({ children }: { children: ReactNode }) {
-  const { pathname } = useLocation();
+  const pathname = usePathname() || "/";
   const reduce = useReducedMotion();
 
   if (reduce) return <>{children}</>;

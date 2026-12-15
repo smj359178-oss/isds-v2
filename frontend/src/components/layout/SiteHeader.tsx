@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Link, useLocation } from "react-router-dom";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { ArrowLeft, Bot, ChevronDown, Clock, GraduationCap, Menu, Sparkles, X, Workflow } from "lucide-react";
 import { MAIN_NAV, type NavChild, type NavItem } from "@/data/nav";
@@ -47,7 +48,7 @@ function DesktopMegaMenu({ item, active }: { item: NavItem; active: boolean }) {
       }}
     >
       <Link
-        to={item.href}
+        href={item.href}
         aria-haspopup="true"
         aria-expanded={open}
         className={cx(
@@ -86,7 +87,7 @@ function DesktopMegaMenu({ item, active }: { item: NavItem; active: boolean }) {
               <div className="flex items-center justify-between border-b border-mist bg-gradient-to-l from-navy-50/80 to-transparent px-5 py-3.5">
                 <span className="text-sm font-bold text-navy">{item.label}</span>
                 <Link
-                  to={item.href}
+                  href={item.href}
                   onClick={() => setOpen(false)}
                   className="group inline-flex items-center gap-1 text-xs font-bold text-isds transition-colors hover:text-navy"
                 >
@@ -108,7 +109,7 @@ function DesktopMegaMenu({ item, active }: { item: NavItem; active: boolean }) {
                   return (
                     <li key={child.href}>
                       <Link
-                        to={child.href}
+                        href={child.href}
                         onClick={() => setOpen(false)}
                         className="group flex items-start gap-3 rounded-xl p-3 transition-colors hover:bg-navy-50"
                       >
@@ -151,7 +152,7 @@ function DesktopMegaMenu({ item, active }: { item: NavItem; active: boolean }) {
               {/* نوار پایین مگامنو آموزش — دعوت به ثبت‌نام */}
               {isTraining ? (
                 <Link
-                  to="/contact"
+                  href="/contact"
                   onClick={() => setOpen(false)}
                   className="m-2 flex items-center justify-between rounded-xl bg-gradient-to-l from-navy to-royal px-4 py-3 text-white transition-opacity hover:opacity-95"
                 >
@@ -171,7 +172,7 @@ function DesktopMegaMenu({ item, active }: { item: NavItem; active: boolean }) {
 }
 
 export function SiteHeader() {
-  const { pathname } = useLocation();
+  const pathname = usePathname() || "/";
   /* ذخیره مسیر هنگام باز شدن تا با تغییر مسیر، منو خودکار بسته شود */
   const [openPath, setOpenPath] = useState<string | null>(null);
   const mobileOpen = openPath === pathname;
@@ -228,7 +229,7 @@ export function SiteHeader() {
               ) : (
                 <Link
                   key={item.label}
-                  to={item.href}
+                  href={item.href}
                   aria-current={isActivePath(pathname, item.href) ? "page" : undefined}
                   className={cx(
                     "relative rounded-xl px-3.5 py-2.5 text-sm font-bold transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-isds",
@@ -253,7 +254,7 @@ export function SiteHeader() {
           {/* دکمه CTA گرادیانی + منوی موبایل */}
           <div className="flex items-center gap-3">
             <Link
-              to="/contact"
+              href="/contact"
               className="hidden h-11 items-center justify-center gap-2 rounded-xl bg-gradient-to-l from-isds via-royal to-navy px-5 text-sm font-bold text-white shadow-soft transition-all hover:shadow-enterprise hover:brightness-110 focus-visible:outline focus-visible:outline-2 focus-visible:outline-isds md:inline-flex"
             >
               شروع همکاری
@@ -311,7 +312,7 @@ export function SiteHeader() {
                     className="overflow-hidden rounded-2xl border border-border bg-white shadow-soft"
                   >
                     <Link
-                      to={item.href}
+                      href={item.href}
                       onClick={closeMobile}
                       className={cx(
                         "flex items-center justify-between px-5 py-3.5 text-base font-bold transition-colors",
@@ -332,7 +333,7 @@ export function SiteHeader() {
                         {item.children.map((child: NavChild) => (
                           <li key={child.href}>
                             <Link
-                              to={child.href}
+                              href={child.href}
                               onClick={closeMobile}
                               className="flex items-start justify-between gap-3 rounded-lg px-3 py-2.5 text-sm font-medium text-slate transition-colors hover:bg-white hover:text-navy"
                             >
@@ -352,7 +353,7 @@ export function SiteHeader() {
                 ))}
               </ul>
               <Link
-                to="/contact"
+                href="/contact"
                 onClick={closeMobile}
                 className="mt-6 flex h-12 items-center justify-center gap-2 rounded-xl bg-gradient-to-l from-isds via-royal to-navy text-sm font-bold text-white shadow-soft"
               >

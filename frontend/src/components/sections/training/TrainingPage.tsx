@@ -8,7 +8,9 @@
    برنامه اجرایی جلسات و برون‌داد دوره
    =========================================================================== */
 
-import { Link, Navigate, useParams } from "react-router-dom";
+import { useEffect } from "react";
+import Link from "next/link";
+import { useParams, useRouter } from "next/navigation";
 import type { LucideIcon } from "lucide-react";
 import {
   ArrowLeft,
@@ -563,7 +565,7 @@ function PosterBlock({ course }: { course: Course }) {
               بررسی تخفیف‌های دانشجویی با ما در تماس باشید.
             </p>
             <Link
-              to="/contact"
+              href="/contact"
               className="mt-5 inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-gradient-to-l from-isds via-royal to-navy px-5 text-sm font-bold text-white shadow-soft transition-all hover:shadow-enterprise hover:brightness-110 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-isds"
             >
               درخواست ثبت‌نام
@@ -629,7 +631,9 @@ function CourseSection({ course }: { course: Course }) {
    =========================================================================== */
 
 export function TrainingPage() {
-  const { courseId } = useParams<{ courseId: string }>();
+  const params = useParams<{ courseId?: string }>();
+  const router = useRouter();
+  const courseId = typeof params?.courseId === "string" ? params.courseId : "";
   const course = COURSES.find((c) => c.id === courseId);
 
   usePageMeta(
@@ -637,7 +641,13 @@ export function TrainingPage() {
     course?.lead ?? "دوره‌های تخصصی مرکز سیستم‌های اطلاعات و علوم داده شریف"
   );
 
-  if (!course) return <Navigate to="/training" replace />;
+  useEffect(() => {
+    if (!course) {
+      router.replace("/training");
+    }
+  }, [course, router]);
+
+  if (!course) return null;
 
   const others = COURSES.filter((c) => c.id !== course.id);
 
@@ -685,7 +695,7 @@ export function TrainingPage() {
               <h2 className="type-h2 mt-1 text-navy">دوره‌های دیگر ISDS</h2>
             </div>
             <Link
-              to="/training"
+              href="/training"
               className="hidden min-h-11 items-center gap-2 font-bold text-isds sm:inline-flex"
             >
               همه دوره‌ها
@@ -698,7 +708,7 @@ export function TrainingPage() {
               return (
                 <Link
                   key={c.id}
-                  to={`/training/${c.id}`}
+                  href={`/training/${c.id}`}
                   className="surface-card group flex items-center gap-4 p-5"
                 >
                   <IconTile icon={Icon} accent={COURSE_TILES[c.id]} size="md" />

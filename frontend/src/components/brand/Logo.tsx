@@ -1,6 +1,6 @@
 "use client";
 
-import { Link } from "react-router-dom";
+import Link from "next/link";
 import { cx } from "@/lib/persian";
 
 /* ===========================================================================
@@ -69,7 +69,7 @@ export function LogoLink({
 }) {
   return (
     <Link
-      to={href}
+      href={href}
       className="inline-flex shrink-0 rounded-lg outline-offset-4 transition-opacity hover:opacity-85 focus-visible:outline focus-visible:outline-2 focus-visible:outline-isds"
       aria-label="مرکز سیستم‌های اطلاعات و علوم داده شریف — صفحه اصلی"
     >

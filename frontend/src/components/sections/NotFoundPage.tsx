@@ -1,6 +1,6 @@
 "use client";
 
-import { Link } from "react-router-dom";
+import Link from "next/link";
 import { motion } from "framer-motion";
 import { Home, PackageSearch } from "lucide-react";
 import { Container } from "@/components/shared/Section";
@@ -73,7 +73,7 @@ export function NotFoundPage() {
         >
           <Magnetic>
             <Link
-              to="/"
+              href="/"
               className="inline-flex h-11 items-center gap-2 rounded-xl bg-white px-6 font-bold text-navy transition-colors hover:bg-white/90"
             >
               <Home className="h-4.5 w-4.5" aria-hidden="true" />
