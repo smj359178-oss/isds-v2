@@ -131,6 +131,7 @@ export function TeamAdminPage() {
                 <button
                   type="button"
                   onClick={() => {
+                    if (!window.confirm(`آیا از حذف «${member.name}» از تیم مطمئن هستید؟`)) return;
                     updateState((prev) => ({
                       ...prev,
                       team: prev.team.filter((m) => m.id !== member.id),

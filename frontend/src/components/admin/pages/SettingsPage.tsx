@@ -3,7 +3,7 @@
 import { useRef, useState, type ChangeEvent } from "react";
 import { Download, RotateCcw, Save, Upload } from "lucide-react";
 import { toast } from "@/hooks/use-toast";
-import type { CmsSiteSettings, CmsState } from "@/lib/cms-store";
+import { createInitialCmsState, type CmsSiteSettings, type CmsState } from "@/lib/cms-store";
 import { ImageUploadField } from "../components/MediaUploadField";
 import { useAdmin } from "../context";
 
@@ -180,7 +180,13 @@ export function SettingsPage() {
           </button>
           <button
             type="button"
-            onClick={resetAll}
+            onClick={() => {
+              if (!window.confirm("آیا از بازگردانی تمام محتوای پنل به حالت پیش‌فرض مطمئن هستید؟")) {
+                return;
+              }
+              resetAll();
+              setForm(createInitialCmsState().settings);
+            }}
             className="ms-auto inline-flex h-10 cursor-pointer items-center gap-2 rounded-xl border border-destructive/30 bg-destructive/5 px-4 text-xs font-bold text-destructive hover:bg-destructive/10"
           >
             <RotateCcw className="h-4 w-4" aria-hidden="true" />

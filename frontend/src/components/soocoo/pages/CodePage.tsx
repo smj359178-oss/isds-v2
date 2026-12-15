@@ -59,7 +59,7 @@ export function CodePage() {
         <span className="flex-1" />
         <span className="flex items-center gap-2 rounded-xl border border-sc-border bg-sc-surface px-3.5 py-2 text-[12px] font-semibold text-sc-text-2">
           <Cpu className="h-4 w-4 text-sc-primary" aria-hidden="true" />
-          ۴ از ۸ GPU · ۲ از ۹۶ CPU · ۱۲۸ از ۲۵۶GB RAM
+          ۴ از ۸ GPU · ۳۲ از ۹۶ CPU · ۱۲۸ از ۲۵۶GB RAM
         </span>
         <button className="chip h-10 cursor-pointer px-3.5 text-[13px]">
           مرتب‌سازی
@@ -179,6 +179,10 @@ function EnvCard({ env }: { env: CodeEnv }) {
         </span>
         {running ? (
           <ScButton size="sm">بازکردن</ScButton>
+        ) : env.status === "در حال راه‌اندازی" ? (
+          <ScButton size="sm" variant="outline">
+            در حال راه‌اندازی…
+          </ScButton>
         ) : (
           <ScButton size="sm" variant="outline">
             <Play className="h-3.5 w-3.5" aria-hidden="true" />

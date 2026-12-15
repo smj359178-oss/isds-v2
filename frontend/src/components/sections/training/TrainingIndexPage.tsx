@@ -64,14 +64,20 @@ function CourseShowcaseCard({ course }: { course: Course }) {
     >
       {/* سربرگ گرادیانی */}
       <div className={cx("relative h-44 overflow-hidden p-5 text-white", COURSE_GRADIENTS[course.id])}>
-        {course.poster ? (
-          <img
-            src={course.poster}
-            alt=""
-            aria-hidden="true"
-            className="absolute inset-0 h-full w-full object-cover object-top opacity-30 mix-blend-luminosity transition-transform duration-500 group-hover:scale-105"
-            loading="lazy"
-          />
+        {course.poster?.trim() ? (
+          <>
+            <img
+              src={course.poster}
+              alt=""
+              aria-hidden="true"
+              className="absolute inset-0 h-full w-full object-cover object-top opacity-20 mix-blend-luminosity transition-transform duration-500 group-hover:scale-105"
+              loading="lazy"
+            />
+            <div
+              aria-hidden="true"
+              className="absolute inset-0 bg-gradient-to-t from-navy-dark/80 via-navy-dark/35 to-transparent"
+            />
+          </>
         ) : null}
         <div aria-hidden="true" className="absolute inset-0 bg-grid-lines opacity-25" />
         <div

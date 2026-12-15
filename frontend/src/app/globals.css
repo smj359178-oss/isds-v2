@@ -552,6 +552,12 @@
    توکن‌های حوزه سکو — حالت تیره (کلاس dark روی html)
 --------------------------------------------------------------------------- */
 html.dark {
+  --background: #15142e;
+  --foreground: #ececf6;
+  --card: #15142e;
+  --card-foreground: #ececf6;
+  --popover: #15142e;
+  --popover-foreground: #ececf6;
   --sc-bg: #0b0a1a;
   --sc-surface: #15142e;
   --sc-surface-2: #1a1938;

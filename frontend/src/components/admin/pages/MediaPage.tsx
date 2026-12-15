@@ -147,6 +147,7 @@ export function MediaPage() {
   };
 
   const removeMedia = (item: CmsMediaItem) => {
+    if (!window.confirm(`آیا از حذف رسانه «${item.title}» مطمئن هستید؟`)) return;
     updateState((prev) => ({
       ...prev,
       media: prev.media.filter((m) => m.id !== item.id),
@@ -252,7 +253,7 @@ export function MediaPage() {
 
             <div className="flex flex-1 flex-col gap-2 p-3.5">
               <div className="flex items-start justify-between gap-2">
-                <p className="truncate text-xs font-extrabold text-navy" title={item.title}>
+                <p className="line-clamp-1 text-xs font-extrabold text-navy" dir="auto" title={item.title}>
                   {item.title}
                 </p>
                 <span className="shrink-0 text-[10.5px] text-slate">{item.sizeLabel}</span>

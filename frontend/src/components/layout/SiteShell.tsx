@@ -17,7 +17,7 @@ import { BackToTop } from "@/components/fx/BackToTop";
 export function SiteShell({ children }: { children: ReactNode }) {
   const pathname = usePathname() || "/";
 
-  if (pathname.startsWith("/soocoo") || pathname.startsWith("/admin")) {
+  if (pathname.startsWith("/soocoo") || pathname.startsWith("/portal/")) {
     return <>{children}</>;
   }
 

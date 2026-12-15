@@ -368,12 +368,13 @@ export function loadCmsState(): CmsState {
   }
 }
 
-export function saveCmsState(state: CmsState): void {
-  if (typeof window === "undefined") return;
+export function saveCmsState(state: CmsState): boolean {
+  if (typeof window === "undefined") return true;
   try {
     window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    return true;
   } catch {
-    /* در صورت پر بودن حافظه localStorage خطا کرش ایجاد نکند */
+    return false;
   }
 }
 

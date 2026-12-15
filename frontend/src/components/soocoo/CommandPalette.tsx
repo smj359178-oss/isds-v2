@@ -53,7 +53,7 @@ export function CommandPalette() {
     <CommandDialog
       open={paletteOpen}
       onOpenChange={setPaletteOpen}
-      className="overflow-hidden rounded-2xl border-sc-border! bg-sc-surface! text-sc-text! shadow-[var(--sc-shadow-pop)]! [&_[cmdk-root]]:bg-transparent! [&_[cmdk-root]]:text-sc-text [&_[cmdk-input-wrapper]]:bg-transparent [&_[cmdk-input]]:bg-transparent [&_[cmdk-group-heading]]:px-3 [&_[cmdk-group-heading]]:text-[11px] [&_[cmdk-group-heading]]:font-bold [&_[cmdk-group-heading]]:text-sc-text-3 [&_[cmdk-item]]:text-sc-text-2 [&_[cmdk-item][data-selected=true]]:bg-sc-primary-soft [&_[cmdk-item][data-selected=true]]:text-sc-text"
+      className="overflow-hidden rounded-2xl border-sc-border! bg-sc-surface! text-sc-text! shadow-[var(--sc-shadow-pop)]! [&>button]:left-3.5 [&>button]:right-auto [&>button]:top-3.5 [&_[cmdk-root]]:bg-transparent! [&_[cmdk-root]]:text-sc-text [&_[cmdk-input-wrapper]]:bg-transparent [&_[cmdk-input-wrapper]]:pe-10 [&_[cmdk-input]]:bg-transparent [&_[cmdk-group-heading]]:px-3 [&_[cmdk-group-heading]]:text-[11px] [&_[cmdk-group-heading]]:font-bold [&_[cmdk-group-heading]]:text-sc-text-3 [&_[cmdk-item]]:text-sc-text-2 [&_[cmdk-item][data-selected=true]]:bg-sc-primary-soft [&_[cmdk-item][data-selected=true]]:text-sc-text"
     >
       <CommandInput
         placeholder="جست‌وجوی صفحه یا دستور…"

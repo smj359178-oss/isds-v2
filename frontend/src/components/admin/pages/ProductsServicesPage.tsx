@@ -150,8 +150,8 @@ export function ProductsServicesPage() {
               <p className="mt-1.5 line-clamp-3 text-xs leading-6 text-slate">
                 {product.summary}
               </p>
-              <div className="mt-auto flex items-center justify-between border-t border-mist pt-4">
-                <span className="badge-status badge-blue">{product.statusLabel}</span>
+              <div className="mt-auto flex items-center justify-between gap-2 border-t border-mist pt-4">
+                <span className="badge-status badge-blue shrink-0 whitespace-nowrap">{product.statusLabel}</span>
                 <div className="flex items-center gap-1.5">
                   <button
                     type="button"
@@ -164,6 +164,7 @@ export function ProductsServicesPage() {
                   <button
                     type="button"
                     onClick={() => {
+                      if (!window.confirm(`آیا از حذف محصول «${product.name}» مطمئن هستید؟`)) return;
                       updateState((prev) => ({
                         ...prev,
                         products: prev.products.filter((p) => p.slug !== product.slug),
@@ -203,6 +204,7 @@ export function ProductsServicesPage() {
                 <button
                   type="button"
                   onClick={() => {
+                    if (!window.confirm(`آیا از حذف خدمت «${service.title}» مطمئن هستید؟`)) return;
                     updateState((prev) => ({
                       ...prev,
                       services: prev.services.filter((s) => s.id !== service.id),

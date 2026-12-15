@@ -159,7 +159,7 @@ export const KNOWLEDGE_BASES: KnowledgeBase[] = [
   { id: "tech-docs", title: "مستندات فنی سکو", docs: "۵۴ سند", words: "۲۰ هزار کلمه", formats: ["PDF", "DOCX", "TXT"], extra: 16, status: "آماده", statusTone: "green", tags: 2 },
   { id: "contracts", title: "قراردادها و فرم‌ها", docs: "۳۸ سند", words: "۱۶۶ هزار کلمه", formats: ["PDF", "DOCX", "TXT"], extra: 26, status: "نمایه‌سازی", statusTone: "amber", progress: 96, tags: 1 },
   { id: "research", title: "گزارش‌های پژوهشی", docs: "۵۴ سند", words: "۲۵۰ هزار کلمه", formats: ["PDF", "DOCX", "TXT"], extra: 40, status: "بدون اتصال", statusTone: "slate", tags: 0 },
-  { id: "faq", title: "پرسش‌های پیشنهانی", docs: "۸۶ سند", words: "۴۲۰ هزار کلمه", formats: ["PDF", "DOCX", "TXT"], extra: 30, status: "آماده", statusTone: "green", tags: 3 },
+  { id: "faq", title: "پرسش‌های پیشنهادی", docs: "۸۶ سند", words: "۴۲۰ هزار کلمه", formats: ["PDF", "DOCX", "TXT"], extra: 30, status: "آماده", statusTone: "green", tags: 3 },
 ];
 
 export const KNOWLEDGE_API = {
@@ -184,7 +184,7 @@ export interface Program {
 }
 
 export const PROGRAMS: Program[] = [
-  { id: "p1", name: "دستیار پاسخ‌گویی اسناد", type: "چت", description: "پاسخ به پرسش‌های کارکنان بر اساس آبینه‌نامه‌ها و مستندات داخلی.", tag: "دانش", runs: "۱٬۲۴۰ اجرا", status: "منتشرشده", lastRun: "۲ ساعت پیش" },
+  { id: "p1", name: "دستیار پاسخ‌گویی اسناد", type: "چت", description: "پاسخ به پرسش‌های کارکنان بر اساس آیین‌نامه‌ها و مستندات داخلی.", tag: "دانش", runs: "۱٬۲۴۰ اجرا", status: "منتشرشده", lastRun: "۲ ساعت پیش" },
   { id: "p2", name: "خلاصه‌سازی گزارش‌ها", type: "ورک‌فلو", description: "دریافت فایل PDF و تولید خلاصه ساختاریافته در سه بخش.", tag: "اسناد", runs: "۸۶۰ اجرا", status: "منتشرشده", lastRun: "دیروز" },
   { id: "p3", name: "چت‌بات پشتیبانی", type: "چت", description: "پاسخ‌گویی شبانه‌روزی به پرسش‌های پرتکرار کاربران سامانه.", tag: "پشتیبانی", runs: "۵٬۴۰۰ اجرا", status: "منتشرشده", lastRun: "۳ روز پیش" },
   { id: "p4", name: "استخراج اطلاعات فاکتور", type: "ورک‌فلو", description: "خواندن فاکتورها با OCR و ثبت اقلام در جدول خروجی.", tag: "مالی", runs: "۴۲۰ اجرا", status: "پیش‌نویس", lastRun: "۴ ساعت پیش" },
@@ -234,9 +234,9 @@ export interface CodeEnv {
 }
 
 export const CODE_ENVS: CodeEnv[] = [
-  { id: "e1", name: "تحلیل داده‌های ترافیک", status: "در حال اجرا", description: "پیش‌پردازش بارش‌ها با مدل‌های سری زمانی.", specs: "hard disk · GPU ۱ · RAM ۳۲GB", editor: "Jupyter", lastActive: "۱۲۰ دقیقه پیش" },
+  { id: "e1", name: "تحلیل داده‌های ترافیک", status: "در حال اجرا", description: "پیش‌پردازش داده‌های ترافیکی با مدل‌های سری زمانی.", specs: "GPU ۱ · CPU ۸ · RAM ۳۲GB", editor: "Jupyter", lastActive: "۱۲۰ دقیقه پیش" },
   { id: "e2", name: "آموزش مدل طبقه‌بندی", status: "در حال اجرا", description: "تنظیم دقیق مدل زبانی برای دسته‌بندی متن.", specs: "GPU ۲ · CPU ۱۶ · RAM ۶۴GB", editor: "VS Code", lastActive: "۱۰ ساعت پیش" },
-  { id: "e3", name: "پیش‌پردازش اسناد", status: "متوقف", description: "پاک‌سازی و برداری‌سازی مستندات برای پایگاه دانش.", specs: "CPU ۴ · RAM ۱۶GB", editor: "دفترچه", lastActive: "دیروز" },
+  { id: "e3", name: "پیش‌پردازش اسناد", status: "متوقف", description: "پاک‌سازی و برداری‌سازی مستندات برای پایگاه دانش.", specs: "CPU ۴ · RAM ۱۶GB", editor: "Jupyter", lastActive: "دیروز" },
   { id: "e4", name: "بینایی ماشین — OCR", status: "در حال اجرا", description: "آزمایش مدل‌های استخراج متن از تصویر فاکتور.", specs: "GPU ۱ · CPU ۸ · RAM ۳۲GB", editor: "Jupyter", lastActive: "۳۰ ساعت پیش" },
   { id: "e5", name: "استخراج موجودیت‌ها", status: "متوقف", description: "شناسایی نام‌ها و روابط در مکاتبات اداری.", specs: "CPU ۴ · RAM ۱۶GB", editor: "VS Code", lastActive: "هفته گذشته" },
   { id: "e6", name: "داشبورد کیفیت هوا", status: "متوقف", description: "تحلیل داده‌های حس‌گرها و رسم نمودارهای روزانه.", specs: "CPU ۲ · RAM ۸GB", editor: "Jupyter", lastActive: "۴ روز پیش" },
@@ -247,7 +247,7 @@ export const RESOURCES = {
   quotaNote: "سهمیه فضای کاری · به‌روزرسانی هر ۵ ثانیه",
   bars: [
     { label: "GPU", value: "۴", total: "۸", unit: "کارت", percent: 50, color: "#4263fc" },
-    { label: "CPU", value: "۳۲", total: "۹۶", unit: "هسته", percent: 50, color: "#102d6d" },
+    { label: "CPU", value: "۳۲", total: "۹۶", unit: "هسته", percent: 33, color: "#102d6d" },
     { label: "RAM", value: "۱۲۸", total: "۲۵۶", unit: "گیگابایت", percent: 50, color: "#14b887" },
     { label: "دیسک", value: "۳۲۰", total: "۱٬۰۰۰", unit: "گیگابایت", percent: 32, color: "#f0a01f" },
   ],

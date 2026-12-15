@@ -1,12 +1,14 @@
 "use client";
 
+import { useSyncExternalStore } from "react";
 import { Linkedin, Sparkles } from "lucide-react";
 import { PageHero } from "@/components/shared/PageHero";
 import { Section, Container } from "@/components/shared/Section";
 import { Reveal } from "@/components/shared/Reveal";
 import { CtaBand } from "@/components/shared/CtaBand";
 import { usePageMeta } from "@/components/router/usePageMeta";
-import { TEAM_LEAD, TEAM_MEMBERS } from "@/data/team";
+import { TEAM_LEAD, TEAM_MEMBERS, type TeamMember } from "@/data/team";
+import { loadCmsState } from "@/lib/cms-store";
 import { cx, toFa } from "@/lib/persian";
 
 /* ===========================================================================
@@ -22,7 +24,45 @@ const HEADER_GRADIENTS = [
   "bg-gradient-to-br from-[#f6a740] via-[#ea8c1f] to-[#b45309]",
 ];
 
+const subscribeStorage = (cb: () => void) => {
+  window.addEventListener("storage", cb);
+  return () => window.removeEventListener("storage", cb);
+};
+
+let cachedRaw: string | null | undefined;
+let cachedTeam: TeamMember[] = TEAM_MEMBERS;
+
+function getClientTeam(): TeamMember[] {
+  try {
+    const raw = window.localStorage.getItem("isds-marketing-cms-v1");
+    if (raw === cachedRaw) return cachedTeam;
+    cachedRaw = raw;
+    if (!raw) {
+      cachedTeam = TEAM_MEMBERS;
+      return cachedTeam;
+    }
+    const cms = loadCmsState();
+    cachedTeam = cms.team
+      .filter((m) => m.visible)
+      .map((m) => ({
+        name: m.name,
+        role: m.role,
+        field: m.field || undefined,
+        image: m.image || undefined,
+        tags: m.tags,
+        link: m.link || undefined,
+      }));
+    return cachedTeam;
+  } catch {
+    return TEAM_MEMBERS;
+  }
+}
+
+const getServerTeam = (): TeamMember[] => TEAM_MEMBERS;
+
 export function TeamPage() {
+  const members = useSyncExternalStore(subscribeStorage, getClientTeam, getServerTeam);
+
   usePageMeta(
     "تیم ISDS",
     "اعضای تیم مرکز سیستم‌های اطلاعات و علوم داده شریف؛ مهندسان و پژوهشگران هوش مصنوعی، علوم داده، امنیت و مهندسی نرم‌افزار."
@@ -40,7 +80,7 @@ export function TeamPage() {
         <div className="flex flex-wrap gap-3">
           <span className="inline-flex items-center gap-2 rounded-xl bg-white/10 px-4 py-2.5 text-sm font-bold text-white ring-1 ring-white/15">
             <Sparkles className="h-4 w-4 text-[#a9baff]" aria-hidden="true" />
-            {toFa(TEAM_MEMBERS.length)} متخصص
+            {toFa(members.length)} متخصص
           </span>
           <span className="inline-flex items-center gap-2 rounded-xl bg-white/10 px-4 py-2.5 text-sm font-bold text-white ring-1 ring-white/15">
             هوش مصنوعی، داده، امنیت و مهندسی نرم‌افزار
@@ -66,7 +106,7 @@ export function TeamPage() {
             className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4"
             aria-label="اعضای تیم"
           >
-            {TEAM_MEMBERS.map((member, i) => {
+            {members.map((member, i) => {
               const gradient = HEADER_GRADIENTS[i % HEADER_GRADIENTS.length];
               return (
                 <li key={`${member.role}-${i}`}>

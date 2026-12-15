@@ -56,7 +56,7 @@ export function CreateProgramModal({
             submit();
           }
         }}
-        className="max-h-[92vh] w-[min(640px,94vw)] max-w-none overflow-y-auto rounded-3xl border-sc-border! bg-sc-surface! text-sc-text! p-0 sm:max-w-[min(640px,94vw)]"
+        className="max-h-[92vh] w-[min(640px,94vw)] max-w-none overflow-y-auto rounded-3xl border-sc-border! bg-white! dark:bg-[#15142e]! text-sc-text! p-0 shadow-2xl sm:max-w-[min(640px,94vw)]"
       >
         <div className="flex items-start justify-between p-6 pb-4">
           <div>

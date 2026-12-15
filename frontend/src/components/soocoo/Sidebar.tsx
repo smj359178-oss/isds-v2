@@ -39,18 +39,20 @@ function RailContent({ onNavigate }: { onNavigate?: () => void }) {
   return (
     <div className="flex h-full flex-col gap-1 px-4 pb-5">
       {/* سرای نشست کاری — نشان و نام سکو */}
-      <div className="mb-4 mt-5 flex items-center gap-3 rounded-2xl bg-white/[0.04] p-3 ring-1 ring-white/[0.06]">
-        <img
-          src="/brand/emblem-white.png"
-          alt="نشان مرکز سیستم‌های اطلاعات و علوم داده شریف"
-          className="h-11 w-11 shrink-0 rounded-full"
-          draggable={false}
-        />
+      <div className="mb-4 mt-5 flex items-center gap-3 rounded-2xl bg-white/[0.06] p-3 ring-1 ring-white/10">
+        <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-navy-dark p-1.5 ring-1 ring-white/20">
+          <img
+            src="/brand/emblem-white.png"
+            alt="نشان مرکز سیستم‌های اطلاعات و علوم داده شریف"
+            className="h-full w-full object-contain"
+            draggable={false}
+          />
+        </span>
         <div className="min-w-0 leading-tight">
-          <p className="truncate text-[13px] font-bold text-white">
-            سکو یکپارچه هوش مصنوعی سازمانی
+          <p className="text-[12.5px] font-bold leading-snug text-white">
+            سکوی یکپارچه هوش مصنوعی
           </p>
-          <p className="font-latin mt-0.5 truncate text-[10px] text-sc-on-ink-2">
+          <p className="font-latin mt-0.5 truncate text-[10px] text-sc-on-ink-2" dir="ltr">
             Integrated Enterprise AI Platform
           </p>
         </div>

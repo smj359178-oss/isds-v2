@@ -4,7 +4,9 @@ import {
   Delete,
   Get,
   Param,
+  Patch,
   Post,
+  Put,
   Query,
   UseGuards,
 } from "@nestjs/common";
@@ -15,6 +17,12 @@ import { Roles } from "@/modules/auth/decorators/roles.decorator";
 import { CmsService } from "./cms.service";
 import { CreateArticleDto } from "./dto/create-article.dto";
 import { CreateMediaDto } from "./dto/create-media.dto";
+import {
+  CreateCourseDto,
+  CreateTeamMemberDto,
+  UpdateLeadStatusDto,
+  UpsertSettingDto,
+} from "./dto/cms-entities.dto";
 
 @Controller("cms")
 export class CmsController {
@@ -80,9 +88,37 @@ export class CmsController {
     return this.cmsService.listCourses();
   }
 
+  @Post("courses")
+  @UseGuards(JwtAuthGuard, RolesGuard)
+  @Roles(AdminRole.SUPER_ADMIN, AdminRole.MARKETING)
+  createCourse(@Body() dto: CreateCourseDto) {
+    return this.cmsService.createCourse(dto);
+  }
+
+  @Delete("courses/:id")
+  @UseGuards(JwtAuthGuard, RolesGuard)
+  @Roles(AdminRole.SUPER_ADMIN, AdminRole.MARKETING)
+  deleteCourse(@Param("id") id: string) {
+    return this.cmsService.deleteCourse(id);
+  }
+
   @Get("team")
   listTeam() {
     return this.cmsService.listTeam();
+  }
+
+  @Post("team")
+  @UseGuards(JwtAuthGuard, RolesGuard)
+  @Roles(AdminRole.SUPER_ADMIN, AdminRole.MARKETING)
+  createTeamMember(@Body() dto: CreateTeamMemberDto) {
+    return this.cmsService.createTeamMember(dto);
+  }
+
+  @Delete("team/:id")
+  @UseGuards(JwtAuthGuard, RolesGuard)
+  @Roles(AdminRole.SUPER_ADMIN, AdminRole.MARKETING)
+  deleteTeamMember(@Param("id") id: string) {
+    return this.cmsService.deleteTeamMember(id);
   }
 
   @Get("leads")
@@ -90,5 +126,29 @@ export class CmsController {
   @Roles(AdminRole.SUPER_ADMIN, AdminRole.MARKETING)
   listLeads(@Query("limit") limit?: string) {
     return this.cmsService.listLeads(limit ? Number(limit) : 50);
+  }
+
+  @Patch("leads/:id")
+  @UseGuards(JwtAuthGuard, RolesGuard)
+  @Roles(AdminRole.SUPER_ADMIN, AdminRole.MARKETING)
+  updateLeadStatus(
+    @Param("id") id: string,
+    @Body() dto: UpdateLeadStatusDto,
+  ) {
+    return this.cmsService.updateLeadStatus(id, dto);
+  }
+
+  @Get("settings")
+  @UseGuards(JwtAuthGuard, RolesGuard)
+  @Roles(AdminRole.SUPER_ADMIN, AdminRole.MARKETING)
+  listSettings() {
+    return this.cmsService.listSettings();
+  }
+
+  @Put("settings")
+  @UseGuards(JwtAuthGuard, RolesGuard)
+  @Roles(AdminRole.SUPER_ADMIN, AdminRole.MARKETING)
+  upsertSetting(@Body() dto: UpsertSettingDto) {
+    return this.cmsService.upsertSetting(dto);
   }
 }

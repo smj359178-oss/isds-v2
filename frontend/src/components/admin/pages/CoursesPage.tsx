@@ -69,6 +69,7 @@ export function CoursesPage() {
   };
 
   const removeCourse = (course: CmsCourse) => {
+    if (!window.confirm(`آیا از حذف دوره «${course.name}» مطمئن هستید؟`)) return;
     updateState((prev) => ({
       ...prev,
       courses: prev.courses.filter((c) => c.id !== course.id),
@@ -222,7 +223,7 @@ export function CoursesPage() {
                     onChange={(e) =>
                       setEditing({ ...editing, status: e.target.value as PublishStatus })
                     }
-                    className="h-10 w-full rounded-xl border border-border bg-paper px-3 text-xs text-navy outline-none focus:border-isds"
+                    className="h-10 w-full rounded-xl border border-border bg-paper px-3 py-0 text-xs leading-normal text-navy outline-none focus:border-isds"
                   >
                     <option value="published">فعال در سایت</option>
                     <option value="draft">پیش‌نویس</option>

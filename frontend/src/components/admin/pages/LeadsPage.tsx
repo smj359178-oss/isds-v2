@@ -168,7 +168,7 @@ export function LeadsPage() {
                   aria-label={`تغییر وضعیت پیام ${lead.name}`}
                   value={lead.status}
                   onChange={(e) => setLeadStatus(lead.id, e.target.value as LeadStatus)}
-                  className="h-8 rounded-lg border border-border bg-paper px-2.5 text-xs font-bold text-navy outline-none focus:border-isds"
+                  className="h-8 rounded-lg border border-border bg-paper px-2.5 py-0 text-xs font-bold leading-normal text-navy outline-none focus:border-isds"
                 >
                   {(Object.keys(STATUS_LABEL) as LeadStatus[]).map((st) => (
                     <option key={st} value={st}>
@@ -179,6 +179,7 @@ export function LeadsPage() {
                 <button
                   type="button"
                   onClick={() => {
+                    if (!window.confirm(`آیا از حذف پیام ${lead.name} مطمئن هستید؟`)) return;
                     updateState((prev) => ({
                       ...prev,
                       leads: prev.leads.filter((l) => l.id !== lead.id),

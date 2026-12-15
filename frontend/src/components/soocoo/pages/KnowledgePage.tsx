@@ -132,7 +132,7 @@ export function KnowledgePage() {
                   برچسب‌ها {toFaSafe(kb.tags)}
                 </span>
               ) : (
-                <span className="text-[11.5px] font-semibold text-sc-text-3">بدون اتصال</span>
+                <span className="text-[11.5px] font-semibold text-sc-text-3">بدون برچسب</span>
               )}
             </div>
           </div>

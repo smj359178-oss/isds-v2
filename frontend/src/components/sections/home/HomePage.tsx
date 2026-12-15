@@ -215,7 +215,7 @@ function CommandPanel() {
 
 function HomeHero() {
   return (
-    <header className="relative overflow-hidden bg-white">
+    <section aria-label="معرفی مرکز ISDS" className="relative overflow-hidden bg-white">
       {/* عمق نرم، شبکه نقاط و خطوط */}
       <div
         aria-hidden="true"
@@ -325,7 +325,7 @@ function HomeHero() {
         <span className="type-caption font-latin uppercase tracking-[0.2em]">Scroll</span>
         <ArrowDown className="h-4 w-4 animate-float-soft" />
       </div>
-    </header>
+    </section>
   );
 }
 

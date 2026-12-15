@@ -143,6 +143,7 @@ export function ArticlesPage() {
   };
 
   const removeArticle = (article: CmsArticle) => {
+    if (!window.confirm(`آیا از حذف مطلب «${article.title}» مطمئن هستید؟`)) return;
     updateState((prev) => ({
       ...prev,
       articles: prev.articles.filter((a) => a.id !== article.id),

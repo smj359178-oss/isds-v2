@@ -9,7 +9,7 @@ const BASE = (process.env.NEXT_PUBLIC_SITE_URL || "https://isds-v2.vercel.app").
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date();
-  const staticRoutes = ["", "/products", "/services", "/training", "/team", "/contact"].map(
+  const staticRoutes = ["", "/products", "/services", "/training", "/team", "/blog", "/contact"].map(
     (path) => ({
       url: `${BASE}${path || "/"}`,
       lastModified: now,

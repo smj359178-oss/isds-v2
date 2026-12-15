@@ -33,9 +33,9 @@ export const PAGE_META: Record<
   PageKey,
   { title: string; subtitle: string; cta?: string }
 > = {
-  home: { title: "خانه", subtitle: "سکو یکپارچه هوش مصنوعی سازمانی", cta: "ایجاد" },
+  home: { title: "خانه", subtitle: "سکوی یکپارچه هوش مصنوعی سازمانی", cta: "ایجاد" },
   drive: { title: "درایو من", subtitle: "۴۸ فایل · ۳/۲ از ۵ گیگابایت", cta: "بارگذاری" },
-  knowledge: { title: "دانش", subtitle: "۴ پایگاه دانش فعال", cta: "پایگاه جدید" },
+  knowledge: { title: "دانش", subtitle: "۵ پایگاه دانش · ۴ فعال", cta: "پایگاه جدید" },
   code: { title: "محیط برنامه‌نویسی", subtitle: "۷ محیط · ۳ در حال اجرا", cta: "محیط جدید" },
   studio: { title: "استودیو", subtitle: "۱۱ برنامه · ۶ منتشرشده", cta: "برنامه جدید" },
   account: { title: "حساب کاربری", subtitle: "مدیریت اطلاعات و امنیت حساب" },

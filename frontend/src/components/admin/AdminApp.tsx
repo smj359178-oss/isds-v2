@@ -85,7 +85,14 @@ export function AdminApp() {
   const updateState = useCallback((updater: (prev: CmsState) => CmsState) => {
     setState((prev) => {
       const next = updater(prev);
-      saveCmsState(next);
+      const ok = saveCmsState(next);
+      if (!ok) {
+        toast({
+          title: "حافظه مرورگر پر شده است",
+          description:
+            "برای ذخیره فایل‌های بیشتر، نسخه پشتیبان بگیرید یا تصاویر اضافه را حذف کنید.",
+        });
+      }
       return next;
     });
   }, []);

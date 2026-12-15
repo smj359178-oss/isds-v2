@@ -221,7 +221,7 @@ export function ImageUploadField({
         {/* دکمه‌های آپلود و گالری */}
         <div className="flex min-w-0 flex-1 flex-col gap-2">
           <p className="text-[11.5px] leading-5 text-slate">
-            تصویر را اینجا بکشید و رها کنید یا از سیستم انتخاب نمایید (بهینه‌سازی خودکار WebP).
+            تصویر را اینجا بکشید و رها کنید یا از سیستم انتخاب نمایید — بهینه‌سازی خودکار با فرمت WebP.
           </p>
           <div className="flex flex-wrap items-center gap-2">
             <button

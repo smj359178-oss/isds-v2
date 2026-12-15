@@ -261,6 +261,7 @@ export function AccountPage() {
               <ScButton
                 size="sm"
                 variant="outline"
+                className="shrink-0 whitespace-nowrap"
                 onClick={() => toast({ title: "درخواست ثبت شد", description: "لینک دانلود پس از آماده‌سازی ارسال می‌شود." })}
               >
                 <Download className="h-3.5 w-3.5" aria-hidden="true" />
