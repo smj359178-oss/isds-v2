@@ -14,6 +14,7 @@ import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
 import { toast } from "@/hooks/use-toast";
 import { cx } from "@/lib/persian";
 import { uid, type CmsCourse, type PublishStatus } from "@/lib/cms-store";
+import { DocumentUploadField, ImageUploadField } from "../components/MediaUploadField";
 import { useAdmin } from "../context";
 
 /* ===========================================================================
@@ -235,24 +236,21 @@ export function CoursesPage() {
                     className="h-10 w-full rounded-xl border border-border bg-paper px-3 text-xs text-navy outline-none focus:border-isds focus:bg-white"
                   />
                 </div>
-                <div>
-                  <label className="mb-1 block text-xs font-bold text-navy">لینک پوستر دوره</label>
-                  <input
-                    dir="ltr"
+                <div className="sm:col-span-2">
+                  <ImageUploadField
+                    label="پوستر دوره"
                     value={editing.poster}
-                    onChange={(e) => setEditing({ ...editing, poster: e.target.value })}
-                    className="font-latin h-10 w-full rounded-xl border border-border bg-paper px-3 text-left text-xs text-navy outline-none focus:border-isds focus:bg-white"
-                    placeholder="/training/..."
+                    onChange={(url) => setEditing({ ...editing, poster: url })}
+                    folder="آموزش"
+                    maxDimension={1200}
                   />
                 </div>
-                <div>
-                  <label className="mb-1 block text-xs font-bold text-navy">لینک PDF سرفصل</label>
-                  <input
-                    dir="ltr"
+                <div className="sm:col-span-2">
+                  <DocumentUploadField
+                    label="فایل سرفصل دوره (PDF)"
                     value={editing.download}
-                    onChange={(e) => setEditing({ ...editing, download: e.target.value })}
-                    className="font-latin h-10 w-full rounded-xl border border-border bg-paper px-3 text-left text-xs text-navy outline-none focus:border-isds focus:bg-white"
-                    placeholder="/pdf/..."
+                    onChange={(url) => setEditing({ ...editing, download: url })}
+                    folder="آموزش"
                   />
                 </div>
                 <div className="sm:col-span-2">

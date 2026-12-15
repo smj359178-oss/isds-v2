@@ -4,6 +4,7 @@ import { useRef, useState, type ChangeEvent } from "react";
 import { Download, RotateCcw, Save, Upload } from "lucide-react";
 import { toast } from "@/hooks/use-toast";
 import type { CmsSiteSettings, CmsState } from "@/lib/cms-store";
+import { ImageUploadField } from "../components/MediaUploadField";
 import { useAdmin } from "../context";
 
 /* ===========================================================================
@@ -107,7 +108,7 @@ export function SettingsPage() {
               className="h-10 w-full rounded-xl border border-border bg-paper px-3 text-xs text-navy outline-none focus:border-isds focus:bg-white"
             />
           </div>
-          <div>
+          <div className="sm:col-span-2">
             <label className="mb-1 block text-xs font-bold text-navy">عنوان پیش‌فرض سئو</label>
             <input
               value={form.defaultSeoTitle}
@@ -115,13 +116,13 @@ export function SettingsPage() {
               className="h-10 w-full rounded-xl border border-border bg-paper px-3 text-xs text-navy outline-none focus:border-isds focus:bg-white"
             />
           </div>
-          <div>
-            <label className="mb-1 block text-xs font-bold text-navy">تصویر اشتراک‌گذاری (OG Image)</label>
-            <input
-              dir="ltr"
+          <div className="sm:col-span-2">
+            <ImageUploadField
+              label="تصویر اشتراک‌گذاری شبکه‌های اجتماعی (OG Image)"
               value={form.ogImage}
-              onChange={(e) => setForm({ ...form, ogImage: e.target.value })}
-              className="font-latin h-10 w-full rounded-xl border border-border bg-paper px-3 text-left text-xs text-navy outline-none focus:border-isds focus:bg-white"
+              onChange={(url) => setForm({ ...form, ogImage: url })}
+              folder="عمومی"
+              maxDimension={1200}
             />
           </div>
           <div className="sm:col-span-2">

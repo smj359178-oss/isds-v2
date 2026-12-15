@@ -2,6 +2,7 @@ import { Injectable, NotFoundException } from "@nestjs/common";
 import { PublishStatus } from "@prisma/client";
 import { PrismaService } from "@/prisma/prisma.service";
 import { CreateArticleDto } from "./dto/create-article.dto";
+import { CreateMediaDto } from "./dto/create-media.dto";
 
 @Injectable()
 export class CmsService {
@@ -52,6 +53,28 @@ export class CmsService {
       orderBy: { createdAt: "desc" },
       take: safeLimit,
     });
+  }
+
+  async createMedia(dto: CreateMediaDto) {
+    return this.prisma.mediaAsset.create({
+      data: {
+        title: dto.title,
+        type: dto.type,
+        url: dto.url,
+        alt: dto.alt ?? "",
+        sizeBytes: dto.sizeBytes ?? 0,
+        folder: dto.folder ?? "عمومی",
+      },
+    });
+  }
+
+  async deleteMedia(id: string) {
+    const existing = await this.prisma.mediaAsset.findUnique({ where: { id } });
+    if (!existing) {
+      throw new NotFoundException("فایل رسانه مورد نظر یافت نشد.");
+    }
+    await this.prisma.mediaAsset.delete({ where: { id } });
+    return { ok: true, id };
   }
 
   async listCourses() {

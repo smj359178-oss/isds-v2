@@ -5,6 +5,7 @@ import { Linkedin, Pencil, Plus, Trash2, X } from "lucide-react";
 import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
 import { toast } from "@/hooks/use-toast";
 import { uid, type CmsTeamMember } from "@/lib/cms-store";
+import { ImageUploadField } from "../components/MediaUploadField";
 import { useAdmin } from "../context";
 
 /* ===========================================================================
@@ -192,17 +193,17 @@ export function TeamAdminPage() {
                     className="h-10 w-full rounded-xl border border-border bg-paper px-3 text-xs text-navy outline-none focus:border-isds focus:bg-white"
                   />
                 </div>
-                <div>
-                  <label className="mb-1 block text-xs font-bold text-navy">مسیر تصویر</label>
-                  <input
-                    dir="ltr"
+                <div className="sm:col-span-2">
+                  <ImageUploadField
+                    label="تصویر پروفایل"
                     value={editing.image}
-                    onChange={(e) => setEditing({ ...editing, image: e.target.value })}
-                    className="font-latin h-10 w-full rounded-xl border border-border bg-paper px-3 text-left text-xs text-navy outline-none focus:border-isds focus:bg-white"
-                    placeholder="/team/m1.svg"
+                    onChange={(url) => setEditing({ ...editing, image: url })}
+                    folder="تیم"
+                    maxDimension={512}
+                    aspect="square"
                   />
                 </div>
-                <div>
+                <div className="sm:col-span-2">
                   <label className="mb-1 block text-xs font-bold text-navy">لینکدین</label>
                   <input
                     dir="ltr"

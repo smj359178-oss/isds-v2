@@ -112,7 +112,7 @@ export function AdminLoginGate({
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   className="font-latin h-full w-full bg-transparent text-left text-sm text-navy outline-none"
-                  placeholder="marketing@isds-sharif.ir"
+                  placeholder="ایمیل سازمانی خود را وارد کنید"
                 />
               </div>
             </div>
@@ -135,7 +135,7 @@ export function AdminLoginGate({
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   className="font-latin h-full w-full bg-transparent text-left text-sm text-navy outline-none"
-                  placeholder="••••••••"
+                  placeholder="رمز عبور خود را وارد کنید"
                 />
                 <button
                   type="button"

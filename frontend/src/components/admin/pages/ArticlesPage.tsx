@@ -20,6 +20,7 @@ import {
   type CmsArticle,
   type PublishStatus,
 } from "@/lib/cms-store";
+import { ImageUploadField } from "../components/MediaUploadField";
 import { useAdmin } from "../context";
 
 /* ===========================================================================
@@ -148,8 +149,6 @@ export function ArticlesPage() {
     }));
     toast({ title: "حذف شد", description: `مطلب «${article.title}» حذف گردید.` });
   };
-
-  const imageOptions = state.media.filter((m) => m.type === "image");
 
   return (
     <div className="flex flex-col gap-5">
@@ -360,24 +359,17 @@ export function ArticlesPage() {
                   </select>
                 </div>
 
-                <div>
-                  <label className="mb-1 block text-xs font-bold text-navy">
-                    تصویر شاخص (از کتابخانه رسانه یا لینک)
-                  </label>
-                  <select
+                <div className="sm:col-span-2">
+                  <ImageUploadField
+                    label="تصویر شاخص مطلب"
                     value={editing.coverImage}
-                    onChange={(e) => setEditing({ ...editing, coverImage: e.target.value })}
-                    className="h-10 w-full rounded-xl border border-border bg-paper px-3 text-xs text-navy outline-none focus:border-isds"
-                  >
-                    {imageOptions.map((img) => (
-                      <option key={img.id} value={img.url}>
-                        {img.title}
-                      </option>
-                    ))}
-                  </select>
+                    onChange={(url) => setEditing({ ...editing, coverImage: url })}
+                    folder="عمومی"
+                    maxDimension={1200}
+                  />
                 </div>
 
-                <div>
+                <div className="sm:col-span-2">
                   <label className="mb-1 block text-xs font-bold text-navy">
                     لینک ویدیو (اختیاری — آپارات / MP4)
                   </label>

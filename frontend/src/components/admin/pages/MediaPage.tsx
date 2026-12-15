@@ -17,6 +17,7 @@ import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
 import { toast } from "@/hooks/use-toast";
 import { cx, toFa } from "@/lib/persian";
 import { todayFa, uid, type CmsMediaItem } from "@/lib/cms-store";
+import { optimizeImageToDataUrl } from "../components/MediaUploadField";
 import { useAdmin } from "../context";
 
 /* ===========================================================================
@@ -55,11 +56,14 @@ export function MediaPage() {
     });
   }, [state.media, typeFilter, query]);
 
-  const handleFileUpload = (e: ChangeEvent<HTMLInputElement>) => {
+  const handleFileUpload = async (e: ChangeEvent<HTMLInputElement>) => {
     const files = e.target.files;
     if (!files || files.length === 0) return;
+    const list = Array.from(files);
+    e.target.value = "";
 
-    Array.from(files).forEach((file) => {
+    let uploadedCount = 0;
+    for (const file of list) {
       const isVideo = file.type.startsWith("video/");
       const isImage = file.type.startsWith("image/");
       const type: CmsMediaItem["type"] = isVideo
@@ -67,16 +71,29 @@ export function MediaPage() {
         : isImage
           ? "image"
           : "document";
-      const objectUrl = URL.createObjectURL(file);
       const cleanName = file.name.replace(/\.[^/.]+$/, "");
+
+      let url = "";
+      let sizeLabel = formatSize(file.size);
+      if (isImage) {
+        try {
+          const optimized = await optimizeImageToDataUrl(file, 1400);
+          url = optimized.dataUrl;
+          sizeLabel = optimized.sizeLabel;
+        } catch {
+          url = URL.createObjectURL(file);
+        }
+      } else {
+        url = URL.createObjectURL(file);
+      }
 
       const newItem: CmsMediaItem = {
         id: uid("med"),
         title: cleanName,
         type,
-        url: objectUrl,
+        url,
         alt: cleanName,
-        sizeLabel: formatSize(file.size),
+        sizeLabel,
         folder: isVideo ? "ویدیوها" : "عمومی",
         uploadedAt: todayFa(),
       };
@@ -85,13 +102,13 @@ export function MediaPage() {
         ...prev,
         media: [newItem, ...prev.media],
       }));
-    });
+      uploadedCount += 1;
+    }
 
     toast({
       title: "رسانه بارگذاری شد",
-      description: `${toFa(files.length)} فایل به کتابخانه رسانه اضافه شد.`,
+      description: `${toFa(uploadedCount)} فایل با بهینه‌سازی خودکار به کتابخانه رسانه اضافه شد.`,
     });
-    e.target.value = "";
   };
 
   const handleAddExternalVideo = () => {
