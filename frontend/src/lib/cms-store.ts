@@ -140,7 +140,7 @@ export function createInitialCmsState(): CmsState {
           "بررسی مدل خدمات هوش مصنوعی مدیریت‌شده با SLA شفاف و کاهش ریسک سرمایه‌گذاری زیرساختی در سازمان‌های بزرگ.",
         content:
           "سازمان‌ها برای ورود به عصر هوش مصنوعی معمولاً با هزینه سنگین خرید GPU و تشکیل تیم‌های تخصصی روبه‌رو می‌شوند. در مدل سکوی یکپارچه ISDS، زیرساخت، امنیت و پایش در قالب سرویس مدیریت‌شده ارائه می‌شود.",
-        coverImage: "/brand/og-image.jpg",
+        coverImage: "/training/specialized.jpg",
         tags: ["هوش مصنوعی سازمانی", "SLA", "OPEX"],
         author: "تیم محتوا و پژوهش ISDS",
         readTime: "۶ دقیقه",

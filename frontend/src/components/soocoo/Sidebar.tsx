@@ -40,9 +40,9 @@ function RailContent({ onNavigate }: { onNavigate?: () => void }) {
     <div className="flex h-full flex-col gap-1 px-4 pb-5">
       {/* سرای نشست کاری — نشان و نام سکو */}
       <div className="mb-4 mt-5 flex items-center gap-3 rounded-2xl bg-white/[0.06] p-3 ring-1 ring-white/10">
-        <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-navy-dark p-1.5 ring-1 ring-white/20">
+        <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-white p-1 shadow-sm ring-1 ring-white/25">
           <img
-            src="/brand/emblem-white.png"
+            src="/brand/emblem-navy.png"
             alt="نشان مرکز سیستم‌های اطلاعات و علوم داده شریف"
             className="h-full w-full object-contain"
             draggable={false}

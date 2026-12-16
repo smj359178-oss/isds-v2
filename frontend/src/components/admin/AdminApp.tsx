@@ -39,7 +39,7 @@ export function AdminApp() {
   const [state, setState] = useState<CmsState>(() => loadCmsState());
 
   usePageMeta(
-    `${ADMIN_SECTION_META[section].title} — پنل مدیریت`,
+    userEmail ? `${ADMIN_SECTION_META[section].title} — پنل مدیریت` : "ورود به پنل مدیریت",
     "پنل مدیریت محتوا و بازاریابی مرکز سیستم‌های اطلاعات و علوم داده شریف (ISDS)"
   );
 
